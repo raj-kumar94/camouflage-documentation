@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs><filter id="sh" x="-3%" y="-3%" width="106%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#202223" flood-opacity="0.10"/></filter></defs>
+  <rect x="20" y="20" width="820" height="400" rx="14" fill="#fff" stroke="#e1e3e5" filter="url(#sh)"/>
+  <text x="48" y="58" font-size="18" font-weight="700" fill="#202223">Camouflage plans at a glance</text>
+  <text x="48" y="80" font-size="13" fill="#6d7175">Each plan includes everything in the plans to its left. See the Upgrade page in the app for current prices.</text>
+  <g>
+    <rect x="48" y="104" width="178" height="292" rx="12" fill="#fafbfb" stroke="#e1e3e5"/>
+    <text x="66" y="134" font-size="16" font-weight="700" fill="#202223">Free</text>
+    <text x="66" y="160" font-size="22" font-weight="700" fill="#202223">$0</text>
+    <text x="66" y="194" font-size="12" font-weight="700" fill="#6d7175">UNPUBLISH UP TO</text>
+    <text x="66" y="216" font-size="18" font-weight="700" fill="#5b3fc4">100 products</text>
+    <text x="66" y="250" font-size="12.5" fill="#202223">• Hide sold-out variants</text>
+    <text x="76" y="268" font-size="12.5" fill="#202223">(1 product option)</text>
+    <text x="66" y="290" font-size="12.5" fill="#202223">• Online Store channel</text>
+    <text x="66" y="312" font-size="12.5" fill="#202223">• Checkout protection</text>
+    <text x="66" y="334" font-size="12.5" fill="#202223">• Daily re-check</text>
+  </g>
+  <g>
+    <rect x="240" y="104" width="178" height="292" rx="12" fill="#fafbfb" stroke="#e1e3e5"/>
+    <text x="258" y="134" font-size="16" font-weight="700" fill="#202223">Basic</text>
+    <text x="258" y="160" font-size="22" font-weight="700" fill="#202223">$7<tspan font-size="13" fill="#6d7175">/mo</tspan></text>
+    <text x="258" y="194" font-size="12" font-weight="700" fill="#6d7175">UNPUBLISH UP TO</text>
+    <text x="258" y="216" font-size="18" font-weight="700" fill="#5b3fc4">1,000 products</text>
+    <text x="258" y="250" font-size="12.5" fill="#202223">• All 3 product options</text>
+    <text x="258" y="272" font-size="12.5" fill="#202223">• Multiple sales channels</text>
+    <text x="258" y="294" font-size="12.5" fill="#202223">• Pick variants to hide</text>
+    <text x="268" y="312" font-size="12.5" fill="#202223">(up to 5 products)</text>
+    <text x="258" y="334" font-size="12.5" fill="#202223">• Instant sold-out sync</text>
+  </g>
+  <g>
+    <rect x="432" y="104" width="178" height="292" rx="12" fill="#f1f8f5" stroke="#008060" stroke-width="1.6"/>
+    <rect x="512" y="94" width="92" height="22" rx="11" fill="#008060"/><text x="558" y="109" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Most popular</text>
+    <text x="450" y="134" font-size="16" font-weight="700" fill="#202223">Pro</text>
+    <text x="450" y="160" font-size="22" font-weight="700" fill="#202223">$15<tspan font-size="13" fill="#6d7175">/mo</tspan></text>
+    <text x="450" y="194" font-size="12" font-weight="700" fill="#6d7175">UNPUBLISH UP TO</text>
+    <text x="450" y="216" font-size="18" font-weight="700" fill="#5b3fc4">5,000 products</text>
+    <text x="450" y="250" font-size="12.5" fill="#202223">• Unlimited picks</text>
+    <text x="450" y="272" font-size="12.5" fill="#202223">• Markets + B2B catalogs</text>
+    <text x="450" y="294" font-size="12.5" fill="#202223">• Shopify Flow</text>
+    <text x="450" y="316" font-size="12.5" fill="#202223">• Priority chat + email</text>
+  </g>
+  <g>
+    <rect x="624" y="104" width="188" height="292" rx="12" fill="#fafbfb" stroke="#e1e3e5"/>
+    <text x="642" y="134" font-size="16" font-weight="700" fill="#202223">Enterprise</text>
+    <text x="642" y="160" font-size="22" font-weight="700" fill="#202223">$29<tspan font-size="13" fill="#6d7175">/mo</tspan></text>
+    <text x="642" y="194" font-size="12" font-weight="700" fill="#6d7175">UNPUBLISH UP TO</text>
+    <text x="642" y="216" font-size="18" font-weight="700" fill="#5b3fc4">20,000 products</text>
+    <text x="642" y="250" font-size="12.5" fill="#202223">• Hide by country or</text>
+    <text x="652" y="268" font-size="12.5" fill="#202223">customer tag</text>
+    <text x="642" y="290" font-size="12.5" fill="#202223">• Hide sold-out images</text>
+    <text x="642" y="312" font-size="12.5" fill="#202223">• Collection swatches</text>
+    <text x="642" y="334" font-size="12.5" fill="#202223">• Custom themes</text>
+    <text x="642" y="356" font-size="12.5" fill="#202223">• Screen-share support</text>
+  </g>
+  <text x="48" y="412" font-size="11.5" fill="#6d7175">Paid plans include a 14-day free trial. Yearly billing saves 20%.</text>
+</svg>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camouflage — Tutorial Videos</title>
+<style>
+  :root{--bg:#100E18;--card:#191622;--ink:#ECEAF6;--muted:#9A96AE;--hair:#2A2637;--accent:#A78BFA;--grad:linear-gradient(100deg,#8B7CE8,#5FA9E8 52%,#7FE0C0)}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 22px 80px}
+  .mk{position:relative;width:64px;height:34px;margin-bottom:18px}
+  .mk span{position:absolute;top:0;width:34px;height:34px;border-radius:50%;mix-blend-mode:screen}
+  .mk span:nth-child(1){left:0;background:#8B7CE8}.mk span:nth-child(2){left:15px;background:#5FA9E8}.mk span:nth-child(3){left:30px;background:#7FE0C0}
+  h1{font-size:34px;letter-spacing:-.03em;font-weight:800}
+  p.lede{color:var(--muted);margin-top:10px;max-width:62ch}
+  .grid{display:flex;flex-direction:column;gap:30px;margin-top:36px}
+  .card{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+  .card video{width:100%;display:block;background:#000}
+  .meta{padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .meta .tag{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#160f2b;background:var(--accent);padding:4px 9px;border-radius:6px;font-weight:700}
+  .meta h3{font-size:17px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:180px}
+  .meta a{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--hair);padding:5px 11px;border-radius:7px}
+  .bar{height:4px;background:var(--grad)}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--hair);padding-top:20px}
+</style></head><body>
+<div class="wrap">
+  <div class="mk"><span></span><span></span><span></span></div>
+  <h1>Camouflage — Tutorial Videos</h1>
+  <p class="lede">Draft cuts: animated UI (real cursor motion, checkboxes ticking, the bulk bar appearing), captions, a subtle music bed, and narration. Narration is currently macOS TTS — swap for ElevenLabs to finish (see the Production Kit).</p>
+  <div class="grid">
+    <div class="card"><div class="bar"></div><video controls preload="metadata" src="master.mp4"></video><div class="meta"><span class="tag">Master</span><h3>Meet Camouflage</h3><a href="master.mp4" download>Download</a></div></div>
+    <div class="card"><video controls preload="metadata" src="01-hide-sold-out.mp4"></video><div class="meta"><span class="tag">01</span><h3>Hide sold-out variants</h3><a href="01-hide-sold-out.mp4" download>Download</a></div></div>
+    <div class="card"><video controls preload="metadata" src="02-hide-specific.mp4"></video><div class="meta"><span class="tag">02</span><h3>Hide specific variants &amp; rules</h3><a href="02-hide-specific.mp4" download>Download</a></div></div>
+    <div class="card"><video controls preload="metadata" src="03-schedule-hide.mp4"></video><div class="meta"><span class="tag">03</span><h3>Schedule hide</h3><a href="03-schedule-hide.mp4" download>Download</a></div></div>
+    <div class="card"><video controls preload="metadata" src="04-native-publishing.mp4"></video><div class="meta"><span class="tag">04</span><h3>Native publishing</h3><a href="04-native-publishing.mp4" download>Download</a></div></div>
+  </div>
+  <footer>Open this file in any browser to watch. To finish: replace the narration with an ElevenLabs render of the same scripts, then re-run the build (see the Video Production Kit for the voice recipe + swap steps).</footer>
+</div>
+</body></html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs><filter id="sh" x="-3%" y="-3%" width="106%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#202223" flood-opacity="0.10"/></filter></defs>
+  <rect x="20" y="20" width="820" height="480" rx="14" fill="#fff" stroke="#e1e3e5" filter="url(#sh)"/>
+  <text x="48" y="58" font-size="18" font-weight="700" fill="#202223">Three ways Camouflage keeps a variant away from shoppers</text>
+  <text x="48" y="80" font-size="13" fill="#6d7175">Each level is stronger than the one before. Most stores use level 1; add 2 and 3 for complete coverage.</text>
+
+  <g>
+    <rect x="48" y="104" width="240" height="250" rx="12" fill="#fff8e6" stroke="#e8c26b"/>
+    <circle cx="74" cy="132" r="14" fill="#b98900"/><text x="74" y="137" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="98" y="137" font-size="15" font-weight="700" fill="#202223">Hide on your storefront</text>
+    <text x="66" y="168" font-size="12.5" fill="#6d7175">Set on the Setup and</text>
+    <text x="66" y="186" font-size="12.5" fill="#6d7175">Hide specific variants pages</text>
+    <text x="66" y="220" font-size="12.5" font-weight="600" fill="#202223">Covers</text>
+    <text x="66" y="242" font-size="12.5" fill="#202223">• Product page variant picker</text>
+    <text x="66" y="262" font-size="12.5" fill="#202223">• Quick views, featured products</text>
+    <text x="66" y="282" font-size="12.5" fill="#202223">• Collection swatches and images</text>
+    <text x="66" y="316" font-size="12.5" font-weight="600" fill="#202223">Does not cover</text>
+    <text x="66" y="338" font-size="12.5" fill="#6d7175">Search, filters, old links</text>
+  </g>
+  <g>
+    <rect x="310" y="104" width="240" height="250" rx="12" fill="#fff4f4" stroke="#f1a19a"/>
+    <circle cx="336" cy="132" r="14" fill="#d72c0d"/><text x="336" y="137" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="360" y="137" font-size="15" font-weight="700" fill="#202223">Block at checkout</text>
+    <text x="328" y="168" font-size="12.5" fill="#6d7175">Checkout validation cards on</text>
+    <text x="328" y="186" font-size="12.5" fill="#6d7175">Hide specific variants</text>
+    <text x="328" y="220" font-size="12.5" font-weight="600" fill="#202223">Covers</text>
+    <text x="328" y="242" font-size="12.5" fill="#202223">• Saved carts and old links</text>
+    <text x="328" y="262" font-size="12.5" fill="#202223">• Direct variant URLs</text>
+    <text x="328" y="282" font-size="12.5" fill="#202223">• Shows an error at checkout</text>
+    <text x="328" y="316" font-size="12.5" font-weight="600" fill="#202223">Does not cover</text>
+    <text x="328" y="338" font-size="12.5" fill="#6d7175">Seeing the variant before checkout</text>
+  </g>
+  <g>
+    <rect x="572" y="104" width="240" height="250" rx="12" fill="#f4f0ff" stroke="#b9a6f5"/>
+    <circle cx="598" cy="132" r="14" fill="#5b3fc4"/><text x="598" y="137" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="622" y="137" font-size="15" font-weight="700" fill="#202223">Unpublish</text>
+    <text x="590" y="168" font-size="12.5" fill="#6d7175">The Publishing page, or the</text>
+    <text x="590" y="186" font-size="12.5" fill="#6d7175">Unpublish sold-out action</text>
+    <text x="590" y="220" font-size="12.5" font-weight="600" fill="#202223">Covers</text>
+    <text x="590" y="242" font-size="12.5" fill="#202223">• Search, filters, collections</text>
+    <text x="590" y="262" font-size="12.5" fill="#202223">• Sales channels, markets, B2B</text>
+    <text x="590" y="282" font-size="12.5" fill="#202223">• Works with any theme</text>
+    <text x="590" y="316" font-size="12.5" font-weight="600" fill="#202223">Good to know</text>
+    <text x="590" y="338" font-size="12.5" fill="#6d7175">Comes back when the rule clears</text>
+  </g>
+  <path d="M288 229 h20" stroke="#8c9196" stroke-width="1.5"/><path d="M550 229 h20" stroke="#8c9196" stroke-width="1.5"/>
+
+  <rect x="48" y="378" width="764" height="98" rx="12" fill="#f6f6f7"/>
+  <text x="68" y="406" font-size="13" font-weight="700" fill="#202223">Which should I use?</text>
+  <text x="68" y="430" font-size="12.5" fill="#202223">Just want tidy product pages: level 1.  Worried about old links or saved carts: add level 2.</text>
+  <text x="68" y="452" font-size="12.5" fill="#202223">Want hidden variants gone from search, filters and other channels too: add level 3 (Publishing).</text>
+</svg>

@@ -1,3 +1,10 @@
+---
+description: >-
+  Hide variant combinations you never created (unavailable variants) while
+  keeping sold-out variants visible, for example crossed out or with a sold-out
+  label. Explains the difference between sold out and unavailable in Shopify.
+---
+
 # Hide Unavailable variants but not sold-out variants
 
 ## What's the difference between "sold out" and "unavailable"?
@@ -30,19 +37,23 @@ You sell t-shirts with the following set up in admin:
 
 ## How to enable it
 
-1. Open the Camouflage app from your Shopify admin.
-2. Go to the **Setup** page (refer to [Step 1](../camouflage-setup-guide/basic-configuration.md) if you haven't completed the basic setup yet).
-3. Set **"Action on sold-out variants"** to **None** (so sold-out variants stay visible).
-4. Tick the **"Hide Unavailable Variants"** checkbox.
-5. Click **Save**.
+1. Open Camouflage from your Shopify admin (**Apps > Camouflage**).
+2. Go to **Setup** and stay on the **1. Setup** tab (refer to [Step 1](../camouflage-setup-guide/basic-configuration.md) if you haven't completed the basic setup yet).
+3. Under **When a Variant Sells Out**, choose what shoppers should see for sold-out variants, for example **Strike-through**, **Append soldout text** or **None**. Any choice except **Hide** or **Unpublish** keeps sold-out variants visible.
+4. Under **Action on Unavailable Variants**, tick **Hide Unavailable Variants**. The helper text reads "If unchecked, unavailable variants will follow the same action as sold out variants."
+5. Save with Shopify's save bar at the top of the page.
 
-That's it. Reload any product page and unavailable combinations will be gone, while sold-out ones remain visible.
+That's it. Reload any product page (changes can take 2-5 minutes to appear because of Shopify caching): unavailable combinations are gone, while sold-out ones stay visible.
 
 {% hint style="info" %}
-You can combine "Hide Unavailable Variants" with **any** action for sold-out variants - hide, strike-through, disabled, or none. It's an independent setting.
+New stores have **Hide Unavailable Variants** ticked by default. It is independent of the sold-out choice, so you can combine it with any option under **When a Variant Sells Out**.
 {% endhint %}
 
 ## Related
 
-* Want to also hide sold-out variants? See [Step 1: Setup basic configuration](../camouflage-setup-guide/basic-configuration.md) and pick "Hide" as the sold-out action.
+* Want to also hide sold-out variants? See [Step 1: Setup basic configuration](../camouflage-setup-guide/basic-configuration.md) and pick **Hide** under **When a Variant Sells Out**.
 * Hiding specific variants regardless of stock? See [Hide specific variants regardless of inventory quantity](hide-specific-variants-regardless-of-inventory-quantity.md).
+
+## Still stuck?
+
+Open the in-app chat from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will set it up for you.

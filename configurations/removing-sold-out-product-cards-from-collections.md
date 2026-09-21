@@ -1,72 +1,65 @@
 ---
 description: >-
- The following code removes the product cards of those variants which display the images of sold out variants. 
+  A camouflagePostProductGridFunction snippet for collection pages that show one
+  card per variant (for example one card per color): it hides the cards whose
+  variant is sold out or hidden by Camouflage.
 ---
 
-# Removing product cards displaying sold out variants
+# Removing sold-out product cards from collections
 
-This is to be used when the cards on the collection pages show variants instead of products. However, logic can be modified if needed. The template is as follows: 
+{% hint style="warning" %}
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
+{% endhint %}
+
+Some themes show a separate card for each variant on collection pages (for example "T-shirt - Red" and "T-shirt - Blue" as two cards that link to the same product). Camouflage's swatch hiding does not remove those cards, so a sold-out color still gets its own card. This snippet hides the card when the variant it links to is sold out or hidden.
+
+It uses the collection grid configuration from [Product Grid - Collection page swatches](product-grid-collection-page-swatches.md). The card must link to its variant with a `?variant=` URL.
+
+## Where to add it
+
+Send this code to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
+
+## Hide cards of sold-out variants
+
+Update the `a.product-info__caption` selector to the link inside your theme's card.
 
 ```javascript
 window.camouflagePostProductGridFunction = ({
-  productGridItem, 
-  product, 
-  handle, 
-  availableOptions, 
-  allOptions, 
-  markedUnavailableOptions, 
-  availableVariants,
+  productGridItem,
+  product,
+  availableOptions,
+  camouflageProductGridConfig,
 }) => {
+  /* Optional test guard: only run when the URL contains test=camouflage */
+  // if (!window.location.href.includes('test=camouflage')) return;
 
-  /* TEST GUARD */
-  // if (!window.location.href.includes("test=camouflage")) {
-  //   return;
-  // }
-
-  /* GET THE NODE CONTAINING THE PRODUCT HANDLE, IT ENDS WITH THE ID OF THE VARIANT*/
-  const variantAnchor = productGridItem.querySelector('a.product-info__caption');
+  /* The card's link ends with ?variant=<id> */
+  const variantAnchor = productGridItem.querySelector('a.product-info__caption'); // TODO: update for your theme
   if (!variantAnchor) return;
-  
-  /* GET THE ID OF THE VARIANT*/
+
   const variantId = new URL(variantAnchor.href).searchParams.get('variant');
   if (!variantId) return;
 
-  /* IF ANY OF THE OPTIONS IN THE PRODUCT.OPTIONS EXISTS IN THE options_to_hide in the product_grid config, GET ITS INDEX RELATIVE TO prodcuct.options*/
-  const options_to_hide = window.camouflage_global_config.product_grid.options_to_hide;
-  let option_to_hide_index = -1;
-  for (let option_index = 0; option_index < product.options.length; option_index++) {
-    if (options_to_hide.includes(product.options[option_index])) {
-      option_to_hide_index = option_index;
-      break;
-    }
-  }
+  /* Find the first product option listed in options_to_hide (for example Color) */
+  const options_to_hide = camouflageProductGridConfig.options_to_hide || [];
+  const optionIndex = product.options.findIndex((option) => options_to_hide.includes(option));
+  if (optionIndex === -1) return;
 
-  if (option_to_hide_index === -1) return;
-
-  /* GET THE CORRECT VARIANT FROM THE VARIANT ID EXTRACTED ABOVE*/
-  const variant = product.variants.find(v => v.id == variantId);
+  const variant = product.variants.find((v) => v.id == variantId);
   if (!variant) return;
 
-  /* FROM THE VARIANT, GET THE VALUE OF THAT OPTION WHICH IS SET TO BE HIDDEN IN THE options_to_hide in the product_grid config*/
-  const currentOptionValue = variant.options[option_to_hide_index];
-
-  /* GET THE NAME OF THE OPTION THAT IS SET TO BE HIDDEN IN THE options_to_hide*/
-  const optionName = product.options[option_to_hide_index]
+  /* Hide the card when this variant's value is no longer available */
+  const optionName = product.options[optionIndex];
+  const currentOptionValue = variant.options[optionIndex];
   if (!availableOptions[optionName].includes(currentOptionValue)) {
-    // hide variant
-    console.log(`Hide the option`, currentOptionValue);
-
-    // refer to this log in the console to understand the flow of the logic
-    /*
-    console.log("Variant Data : ", {
-      variantId,
-      options_to_hide,
-      option_to_hide_index,
-      variant,
-      availableOptions
-    })
-    */
-    productGridItem.classList.add('camouflage-grid-disable');
+    productGridItem.classList.add(camouflageProductGridConfig.hide_class || 'camouflage-grid-disable');
   }
 };
 ```
+
+## Related pages
+
+* [Swapping product card images with available variants](swapping-product-card-images-with-available-variants.md) - keep the card but show an in-stock variant's image
+* [Global functions](../fundamentals/events/global-functions.md) - full list of Camouflage hooks
+
+Need help? Open the in-app chat or email raj@codecrux.dev.

@@ -1,49 +1,90 @@
 ---
-description: 'The example below will help you in understanding how to use this feature:'
+description: >-
+  Pick individual variants of a product and hide them from shoppers even when
+  they are in stock, with Always hide, or keep them visible no matter what, with
+  Always show. Useful for delayed restocks, discontinued colours and variants
+  you do not want to sell for a while.
 ---
 
 # Hide specific variants regardless of inventory quantity
 
-* **The restocking of all white t-shirts got delayed from manufacturer's end or you don't want to sell white t-shirts for a few weeks?** \
-  Let's hide all white t-shirt variants across all products. Here you can also select countries or customer tags for which variants should be hidden.
+Sometimes a variant has stock but you still don't want shoppers to buy it: the supplier sent the wrong batch, a colour is being discontinued, or you are holding units back for a wholesale order. **Always hide** removes the variants you pick from your storefront whatever their inventory says. **Always show** does the opposite: it keeps a variant visible even if another Camouflage rule would hide it.
 
-### Before you select and hide any variants
+Real-world scenarios:
 
-1. Make sure the theme setup is done correctly. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md)
-2. Go to the Camouflage app -> `Hide specific variants` page -> `Select variants individually` tab
-3. If you want to hide only the specifically selected variants, tick the checkbox `Hide only specifically selected variants` at the top of the page.
+* **Delayed restock.** The manufacturer delayed the "White" t-shirts. Hide every White variant for a few weeks, then undo it.
+* **Discontinued colour.** "Olive / XL" is being dropped but still has 4 units you are sending back to the supplier.
+* **Protect a hero variant.** You have a global rule hiding every "XS" size, but one product's "XS" should always stay on sale. Use **Always show** on that variant.
 
+{% hint style="info" %}
+**Plan:** picking specific variants needs a paid plan. **Basic** lets you pick variants on up to 5 products; **Pro** and **Enterprise** are unlimited. On the Free plan you can open the page and look around, but the picking buttons are turned off.
+{% endhint %}
 
+## Before you start
 
-### Let's hide a specific variant
+1. Make sure the theme setup is done. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md).
+2. Optional: if you want Camouflage to hide **only** the variants you pick (and leave sold-out variants alone), tick **Hide only specifically selected variants** at the top of the **Hide specific variants** page.
 
-1. Go to the Camouflage app -> `Hide specific variants` page -> `Select variants individually` tab
-2. Search for a product
-3.  Click on **"View variants"** button<br>
+## Always hide a variant
 
-    <figure><img src="../.gitbook/assets/image (4).png" alt=""><figcaption></figcaption></figure>
-4.  Select the variants to hide and then click on "Always hide"<br>
+1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Hide specific variants**.
+2. Open the **Select variants individually** tab.
+3. Search for the product by name, then click **Manage variants** on its row. The variant editor opens.
+4. Select the variants to hide. You can tick them one by one, or use **Find variants by option** (the **Smart select** card) to pick them by option value:
+   * Values you tick **within** one option match any of them (for example Color = White **or** Cream).
+   * Values you tick **across** options must all match (for example Color = White **and** Size = XL).
+   * Click **Select these N** to select the matching variants.
+5. Click **Always hide**.
 
-    <figure><img src="../.gitbook/assets/image (6).png" alt=""><figcaption></figcaption></figure>
+   <figure><img src="../.gitbook/assets/image (6).png" alt="Variant list for a T-shirt with Small, Medium, Large and XLarge variants. XLarge is ticked and arrows point to its checkbox and to the Always hide button in the row of actions (Always hide, Always show, Schedule hide, Hide from countries)."><figcaption>Select the variants, then click Always hide. This screenshot is from an older version of the app, so the layout and some labels may look different.</figcaption></figure>
+6. The variants now show an **Always hide** badge in the **Hiding status** column. Storefront changes can take 2-5 minutes to appear because of Shopify caching.
 
+{% hint style="info" %}
+You can also start from the product in Shopify admin: **More actions > Hide Variants** opens the same Camouflage editor, or select variants in the variants list and click **Hide Selected Variants**.
+{% endhint %}
 
+## Always show a variant (override other hide rules)
 
-### Make the hidden variants visible again
+**Always show** means "always visible, overrides every hide rule". Use it when a [global rule](hide-variants-in-bulk-regardless-of-inventory-quantity.md) catches a variant you want to keep.
 
-1. Go to the Camouflage app -> `Hide specific variants` page -> `Select variants individually` tab
-2. Search for a product
-3. Click on **"View variants"** button
-4. Select the variants to show again. Hidden variants will display a "Always hide" badge next to them
-5. Click on 3 dots at the top right corner to expand more actions
-6. Click **"Undo always hide"**
+1. Open the variant editor with **Manage variants** as above.
+2. Select the variants.
+3. Click **Always show**. The variants get an **Always show** badge.
 
-<figure><img src="../.gitbook/assets/image (7).png" alt=""><figcaption></figcaption></figure>
+## Also take hidden variants off your sales channels
 
-***
+Hiding on the storefront removes a variant from the product page. If you also want it gone from search, collection filters and other sales channels, turn on [Publishing](remove-hidden-variants-from-search-and-collections.md).
 
-### Related
+* With Publishing on and **Variants you picked by hand** turned on (Publishing > Settings > **Which rules also unpublish**), **Always hide** also unpublishes the variant.
+* The **Channels** button next to **Always hide** / **Always show** in the variant editor chooses which sales channels it is unpublished from. Picking more than one channel needs the Basic plan or higher.
+* Undoing **Always hide** publishes the variant back on the channels Camouflage removed it from.
 
-* Need to hide **lots** of variants at once with a rule? See [Hide variants in bulk regardless of inventory quantity](hide-variants-in-bulk-regardless-of-inventory-quantity.md).
-* Want to manage the "always hide" flag via Shopify metafields instead of the app UI? See [Hide specific variants using metafields](hide-specific-variants-using-metafields.md).
+## Worked example: pause White t-shirts for three weeks
 
-**Need help?** If the variant isn't being hidden, head to [Troubleshooting](../troubleshooting.md) or open the in-app chat from your Camouflage dashboard.
+Your "Classic Tee" comes in White, Black and Navy, in sizes S to XL. The White batch is faulty.
+
+1. **Hide specific variants > Select variants individually**, search "Classic Tee", click **Manage variants**.
+2. In **Find variants by option**, tick **White** under Color and leave Size as "Any size". The card shows "4 of 12 variants match". Click **Select these 4**.
+3. Click **Always hide**. The four White variants get an **Always hide** badge and disappear from the product page within a few minutes. Black and Navy are untouched.
+4. When the new batch arrives, follow the steps below to show them again.
+
+If you know the exact dates in advance, use [Schedule hide](schedule-hide-variants-for-launches-and-sales.md) instead so it reverts on its own.
+
+## Make hidden variants visible again
+
+1. Open the product with **Manage variants**.
+2. Select the variants with the **Always hide** badge. (Tip: on the product list, **Filter by hiding method > Always hide** shows only products that have them.)
+3. Click **Undo actions** and choose **Undo always hide**.
+
+The same **Undo actions** menu also has **Undo always show**, **Undo scheduled hide**, **Undo hide from countries** and, when Publishing is on, **Undo hide from markets** and **Undo hide from B2B catalogs**.
+
+## Related
+
+* Hide lots of variants across all products with one rule: [Hide variants in bulk regardless of inventory quantity](hide-variants-in-bulk-regardless-of-inventory-quantity.md).
+* Hide or show variants for specific customers (VIP, wholesale): [Show variants only to VIP / B2B customers](show-variants-only-to-vip-or-b2b-customers.md).
+* Manage the hide flag from Shopify metafields instead of the app: [Hide specific variants using metafields](hide-specific-variants-using-metafields.md).
+* Stop shoppers buying a hidden variant through a direct link: [Block hidden variants at checkout](block-hidden-variants-at-checkout.md).
+
+## Still stuck?
+
+If a variant isn't hiding, check [Troubleshooting](../troubleshooting.md), then open the in-app chat from your Camouflage dashboard or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will help.

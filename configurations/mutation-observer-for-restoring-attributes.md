@@ -1,32 +1,36 @@
 ---
 description: >-
-  On some themes and third-party apps, classes and attributes (for example,
-  '.hide-oos-disable') are removed from the variant picker during re-renders
-  triggered by option changes. This custom JavaScript restores those
-  attributes and classes.
+  Some themes and third-party apps strip Camouflage's classes (for example
+  .hide-oos-disable) from the variant picker when it re-renders after an option
+  change. Three ways to restore them with a MutationObserver.
 ---
 
-# 🕵️‍♀️ Restoring Attributes with a MutationObserver
+# 🕵️‍♀️ Mutation Observer for restoring attributes
 
-Camouflage relies on these attributes and classes to implement its hiding and strike-through functionality. Some themes or third-party apps remove them during re-renders, causing the functionality to stop working.
+{% hint style="warning" %}
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
+{% endhint %}
 
-This configuration restores the missing attributes and classes after each re-render.
+Camouflage hides and strikes through variants by adding classes and attributes to the variant picker. Some themes or third-party apps remove them when they re-render the picker, so sold-out options suddenly reappear after a shopper clicks an option.
+
+A MutationObserver watches the picker and puts the missing classes and attributes back after each re-render.
+
+## Where to add the code
+
+Send the configuration or code to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
 
 There are three ways to enable this:
 
-### 1. Enable the built-in MutationObserver
+### 1. Turn on the built-in observer
 
-```json
-{
-  "hide_oos_extras": {
-    "use_class_mutation_observer": true
-  }
-}
+```javascript
+window.hide_oos_extras = {
+  ...(window.hide_oos_extras || {}),
+  "use_class_mutation_observer": true
+};
 ```
 
 ### 2. Use the helper exposed by Camouflage
-
-Add the following code to **Custom JS (PDP)**.
 
 ```javascript
 document.addEventListener('hoos:executed', (event) => {
@@ -44,8 +48,6 @@ document.addEventListener('hoos:executed', (event) => {
 ### 3. Implement your own MutationObserver
 
 If you need full control over the observer logic, you can implement your own version.
-
-Add the following code to **Custom JS (PDP)**.
 
 ```javascript
 const observeContainerForRestoringAttributes = (hoosObj) => {
@@ -143,3 +145,5 @@ document.addEventListener('hoos:executed', (event) => {
   observeContainerForRestoringAttributes(event.detail);
 });
 ```
+
+Need help? Open the in-app chat or email raj@codecrux.dev.

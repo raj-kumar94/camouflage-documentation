@@ -235,7 +235,7 @@
     <h1>What actually happens to a variant, in each hiding option</h1>
     <p class="lede">Camouflage can hide a variant two fundamentally different ways. Knowing which one you're using tells you exactly <b>where</b> the variant disappears, and where it can still be found. Pick an option below and watch.</p>
 
-    <div class="thesis">
+    <div class="thesis one-two">
       <div class="t conceal">
         <h3><span class="tag conceal">Conceal</span> Hidden where Camouflage runs</h3>
         <p>The variant is hidden on your product pages, collection swatches, quick views and featured products, and blocked at checkout. It stays published, so it can still surface in search and other channels.</p>
@@ -367,13 +367,13 @@
       concealCap: "<b>Always visible.</b> This override keeps the variant showing everywhere and beats every hide rule, including sold-out hiding and global rules." },
 
     { id:"schedule_hide", name:"Schedule hide", sub:"Hide only between a start and end time", dot:"#a76a12", native:true,
-      concealMap: map({ pdp:H, collection:H, quickview:H, featured:H, checkout:B }),
-      nativeMap:  map({ pdp:U, collection:U, quickview:U, featured:U, search:U, filters:U, channels:U, checkout:B }),
-      concealCap: "<b>Concealed, on a timer.</b> During the scheduled window it behaves exactly like Always hide: hidden where Camouflage runs and blocked at checkout, still findable in search. Outside the window it's fully visible again.",
+      concealMap: map({ pdp:H, collection:H, quickview:H, featured:H }),
+      nativeMap:  map({ pdp:U, collection:U, quickview:U, featured:U, search:U, filters:U, channels:U }),
+      concealCap: "<b>Concealed, on a timer.</b> During the scheduled window it is hidden where Camouflage runs and still findable in search. Unlike Always hide, checkout validation doesn't block it. Outside the window it's fully visible again.",
       nativeCap:  "<b>Unpublished, on a timer.</b> At your start time the variant is unpublished from the channels you pick (gone from search, filters, collections); at your end time it's automatically republished." },
 
     { id:"countries", name:"Hide from countries", sub:"Hide for shoppers in chosen countries", dot:"#2563a8", native:false, plan:"Enterprise",
-      concealMap: map({ pdp:C, collection:C, quickview:C, featured:C }),
+      concealMap: map({ pdp:C, collection:C, quickview:C, featured:C, checkout:C }),
       concealCap: "<b>Concealed for some shoppers.</b> Hidden only for shoppers in the countries you choose, based on their market or the country switcher, <b>not their IP</b>. Everyone else sees it normally, and nothing is unpublished." },
 
     { id:"markets", name:"Unpublish from markets", sub:"Remove from selected market catalogs", dot:"#1c4a86", native:false, plan:"Pro+",

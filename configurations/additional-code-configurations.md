@@ -1,12 +1,26 @@
+---
+description: >-
+  Copy-paste JavaScript and CSS for unusual variant picker setups: mixed
+  swatch/dropdown layouts, moving disabled options to the end, lowercase color
+  values, cross marks on swatches, sticky add-to-cart dropdowns, quick order
+  tables, collection card price fixes and themes that rebuild the picker.
+---
+
 # ♾️ Additional code configurations
 
 {% hint style="warning" %}
-**This page is for theme developers / agencies** handling unusual variant-picker layouts. The snippets here are copy-paste starting points for the **Customisations → Custom JS** field in your Camouflage admin.
-
-Most merchants don't need this - if your theme isn't behaving correctly, [open the in-app chat](../troubleshooting.md) and our team will write the right snippet for you.
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
 {% endhint %}
 
-### Custom \`setCustomCamouflageSelectors\` function for mixed layout. Ref Broadcast 3.x theme
+Each section below solves one specific theme quirk. Treat them as starting points: selectors marked `TODO` need to match your theme.
+
+## Where to add the code
+
+Send the snippet to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
+
+## Mixed swatch and dropdown layout (Broadcast 3.x)
+
+`window.setCustomCamouflageSelectors` lets you tell Camouflage exactly which elements are the options for each product option, when a theme mixes swatches and custom dropdowns.
 
 ```javascript
 window.setCustomCamouflageSelectors = ({ hoosObj, product }) => {
@@ -51,13 +65,7 @@ window.setCustomCamouflageSelectors = ({ hoosObj, product }) => {
 }
 ```
 
-
-
-
-
-
-
-### Move the disabled variants in a dropdown to the end of the list
+## Move disabled variants to the end of a dropdown
 
 ```javascript
 document.addEventListener('hoos:executed', (event) => {
@@ -89,31 +97,29 @@ document.addEventListener('hoos:executed', (event) => {
 });
 ```
 
+## Themes that lowercase color values
 
-
-### Handle case where themes lowercase color values
+Some themes (for example Influence) write color values in lowercase in the picker, so `Red` in the product data never matches `red` in the HTML. Lowercase the product's color values before Camouflage compares them:
 
 ```javascript
-if (window.camouflage_global_config.hide_oos_m_settings.theme_name === 'influence') {
-    const productOptions = camouflage_global_config.hide_oos_t_settings.product.options;
-    const colorOptionToCheck = ['color', 'colour', 'couleur', 'colore', 'farbe', '색', '色', 'färg', 'farve'];
-
-    for (let i = 0; i < productOptions.length; i++) {
-        if (colorOptionToCheck.includes(productOptions[i].toLowerCase())) {
-            if (colorIndex !== -1) {
-                for (const variant of camouflage_global_config.hide_oos_t_settings.product.variants) {
-                    variant[`option${i + 1}`] = variant[`option${i + 1}`].toLowerCase();
-                    variant.options[i] = variant.options[i].toLowerCase();
-                }
-            }
-        }
+window.getCamouflageProduct = (product) => {
+  const colorOptionNames = ['color', 'colour', 'couleur', 'colore', 'farbe', '색', '色', 'färg', 'farve'];
+  product.options.forEach((optionName, i) => {
+    if (!colorOptionNames.includes(String(optionName).toLowerCase())) return;
+    for (const variant of product.variants) {
+      variant.options[i] = variant.options[i].toLowerCase();
+      if (variant[`option${i + 1}`]) {
+        variant[`option${i + 1}`] = variant[`option${i + 1}`].toLowerCase();
+      }
     }
-}
+  });
+  return product;
+};
 ```
 
+For collection page swatches, set `"lowercase_value": true` in `window.hide_oos_extras` instead.
 
-
-### Cross mark on swatches
+## Cross mark on sold-out swatches (CSS)
 
 ```css
 input.hide-oos-disable+label:after {
@@ -129,7 +135,7 @@ input.hide-oos-disable+label:after {
 }
 ```
 
-Note: for the selected variant option, the background color can be reverse
+For the selected option, reverse the line color so it stays visible:
 
 ```css
 input.selected.hide-oos-disable+label:after {
@@ -137,9 +143,7 @@ input.selected.hide-oos-disable+label:after {
 }
 ```
 
-
-
-### Hide the entire Size/Color options&#x20;
+## Hide an entire product option (for example Size)
 
 ```javascript
 document.addEventListener('hoos:executed', (event) => {
@@ -169,11 +173,7 @@ document.addEventListener('hoos:executed', (event) => {
 });
 ```
 
-
-
-### Hiding variants in the floating add to cart dropdowns
-
-#### Minimog theme
+## Hide variants in a sticky add-to-cart dropdown (Minimog)
 
 ```javascript
 document.addEventListener('hoos:camouflage_params_built', (event) => {
@@ -200,11 +200,9 @@ document.addEventListener('hoos:camouflage_params_built', (event) => {
 });
 ```
 
+## Hide variants from a quick order table (Trade theme)
 
-
-### Hide from quick order table list
-
-#### Product page -> Trade theme
+### Product page
 
 ```javascript
 document.addEventListener('hoos:executed', (event) => {
@@ -216,10 +214,11 @@ document.addEventListener('hoos:executed', (event) => {
 	}
 });
 
-
-document.addEventListener('hoos:scriptloaded', (event) => {
+// run Camouflage a second time on the quick order table
+document.addEventListener('hoos:camouflage_params_built', (event) => {
+  const camouflageParams = event.detail;
   window.initCamouflage({
-    ...camouflageParams, 
+    ...camouflageParams,
     "hide_oos_query_selectors": {
       "selector_type": "tr",
       "input_selector": "tr[data-variant-id]",
@@ -236,9 +235,7 @@ document.addEventListener('hoos:scriptloaded', (event) => {
 });
 ```
 
-
-
-#### Collection page quick view -> Trade theme
+### Collection page quick view
 
 ```javascript
 const qvContainer = document.querySelector('.product-grid-container');
@@ -247,11 +244,9 @@ if (qvContainer) {
     let quickTriggerElem = event.target.closest('.quick-add__submit');
     if (!quickTriggerElem) return;
 
-    // eslint-disable-next-line no-eval
     const productHandleElem = quickTriggerElem;
     const productId = quickTriggerElem.getAttribute('aria-labelledby').split('-').pop();
     const quickViewContainer = document.getElementById(`QuickAddInfo-${productId}`);
-    // console.log({ quickViewContainer, productHandleElem, productId });
     const productHandle = productHandleElem.getAttribute('data-product-url').split('/').pop().split('?')[0];
     window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
       productHandle: productHandle,
@@ -274,11 +269,9 @@ if (qvContainer) {
 }
 ```
 
+## Correct the "Save" amount on collection cards
 
-
-#### Collection grid: Correct "save" price/amount
-
-<figure><img src="../.gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (12).png" alt="A collection page product card showing a crossed-out compare-at price, a From price and a red Save amount underlined"><figcaption><p>The Save amount should reflect the cheapest available variant</p></figcaption></figure>
 
 ```javascript
 window.camouflagePostProductGridFunction = ({
@@ -306,13 +299,13 @@ window.camouflagePostProductGridFunction = ({
 }
 ```
 
+## Show only the cheapest variant until it sells out
 
-
-### Show the cheapest or least price variants first until its sold out
+Useful when the same item is sold from several sources (here an option called "Ships from") at different prices: only the cheapest available choice is shown, and the "Ships from" option is hidden.
 
 ```javascript
-if (window.location.href.includes('shopifypreview.com')) {
-    const optionNameToCheck = 'Ships from';
+{
+    const optionNameToCheck = 'Ships from'; // TODO: your option name
     const markCamouflageUnavailable = (availableVariants, product) => {
         if (availableVariants.length >= 2) {
             for (let i = 1; i < availableVariants.length; i++) {
@@ -325,9 +318,6 @@ if (window.location.href.includes('shopifypreview.com')) {
     window.getCamouflageProduct = (originalProduct, hoosObj) => {
         let product = {...originalProduct};
         if (!product.options.includes(optionNameToCheck)) {
-            return product;
-        }
-        if (window.camouflage_global_config?.hide_oos_m_settings?.hsoi !== 'd') {
             return product;
         }
 
@@ -358,7 +348,6 @@ if (window.location.href.includes('shopifypreview.com')) {
                     );
             }
         
-            // console.log({foundVariants, variant});
             const availableVariants = foundVariants.filter(v => v.available);
             markCamouflageUnavailable(availableVariants, product);
         }
@@ -369,10 +358,8 @@ if (window.location.href.includes('shopifypreview.com')) {
     
     document.addEventListener('hoos:executed', (event) => {
         const hoosObj = event.detail;
-        // console.log({ hide_ships_from: window.hide_ships_from });
         if (window.hide_ships_from) {
             const optionIndex = hoosObj.product.options.indexOf(optionNameToCheck);
-            // console.log({ optionIndex });
             if (optionIndex !== -1) {
                 const style = document.createElement('style');
                 style.innerHTML = `variant-selects fieldset:nth-child(${optionIndex + 1}) {display: none !important;}`;
@@ -383,44 +370,36 @@ if (window.location.href.includes('shopifypreview.com')) {
 }
 ```
 
-## Handle the case when a theme rebuilds the variant options
+## Themes that rebuild the variant options
 
-#### Impact Theme
+Themes such as Impact replace the whole variant picker when an option is clicked, so Camouflage's references to the old options go stale.
 
-{% hint style="info" %}
-Use Script-A
-{% endhint %}
+### Impact theme selectors
 
-**Config:**
-
-```json
-{
-  "hide_oos_query_selectors": {
+```javascript
+window.hide_oos_query_selectors = {
     "input_selector": "input",
     "field_selector": "variant-picker fieldset",
     "mainContainer": "product-rerender",
     "selector_type": "input"
-  },
-  "hide_oos_extras": {
+};
+window.hide_oos_extras = {
     "disabled": false,
     "target_parent_element": false,
     "target_parent2_element": false,
     "attribute_name": "value",
     "value_type": "option_id",
     "variant_change_delay": 100
-  }
-}
+};
 ```
 
-Additional code in PDP
+### Re-apply hiding after Impact's variant:change event
 
 ```javascript
 document.addEventListener('variant:change', function(event) {
     const { variant, previousVariant } = event.detail;
-    console.log("variant changed", {variant, previousVariant});
     const currentVariantId = variant?.id || previousVariant?.id;
     const hoosObj = window.CAMOUFLAGEE.items.filter(item => item.product.variants.find(v => v.id == currentVariantId) ? true: false)?.pop() || CAMOUFLAGEE.items[0];
-    // const hoosObj = CAMOUFLAGEE.items[0];
     setTimeout(() => {
         const firstRadio = hoosObj.selectors[0][0];
         if (!hoosObj.mainContainer.contains(firstRadio)) {
@@ -440,60 +419,21 @@ document.addEventListener('variant:change', function(event) {
 });
 ```
 
+## Hide filter swatches for values hidden by your hide rules
 
+Hiding a color from the collection page filter sidebar when a Camouflage global hide rule hides that color needs your store's rule data. Our team adds this for you - contact us via in-app chat or raj@codecrux.dev.
 
-## Hide collection filter swatch colors if hide\_variants\_options\_arr is set
+## Re-run collection swatch hiding when the grid changes (Enterprise theme)
 
-```javascript
-const hideSwatchesFromMainFilters = () => {
-    window.camouflage_global_config?.hide_variants_options_arr?.forEach((variantsOption) => {
-        const currentCountry = window.Shopify?.country;
-        if (Array.isArray(variantsOption.countries) && variantsOption.countries.length && !variantsOption.countries.includes(currentCountry)) {
-            return;
-        }
-
-        // if only a certain option needs to be hidden
-        if (!['Color', 'COLOR', 'color'].includes(variantsOption.name)) {
-            return;
-        }
-    
-        const values_arr = variantsOption.values_arr || [];
-    
-        const collectionSidebar = document.getElementById('CollectionSidebar');
-        if (!collectionSidebar) return;
-        for (const value of values_arr) {
-            const filterOption = collectionSidebar.querySelector(`.collection-filters__content-wrapper input[name="filter.v.option.${variantsOption.name}"][value="${value}"]`) ||
-            collectionSidebar.querySelector(`.collection-filters__content-wrapper input[name="filter.v.option.${variantsOption.name.toLowerCase()}"][value="${value}"]`);
-            if (filterOption) {
-                const parentElem = filterOption.closest('label');
-                if (parentElem) {
-                    parentElem.classList.add('camouflage-hidden');
-                }
-            }
-        }
-    });
-}
-
-window.camouflagePreProductGridFunction = ({productGridItem}) => {
-    hideSwatchesFromMainFilters();
-};
-```
-
-
-
-## Custom MutationObserver for Collection page product grid
-
-### Theme name: \`Enterprise\`
+### Watch the product grid for new cards
 
 ```javascript
 const observeGridContainerContainer2 = ({ theme_name }) => {
     const targetNode = document.querySelector('#filter-results > ul');
     if (!targetNode) {
-        console.log('targetNode not found');
         return;
     }
     if (targetNode.classList.contains('camouflage-observer-added')) {
-        console.log('observer already added');
         return;
     }
 
@@ -501,14 +441,11 @@ const observeGridContainerContainer2 = ({ theme_name }) => {
     const config = { childList: true, subtree: false };
 
     // Callback function to execute when mutations are observed
-    const mutaionCallback = (mutationList, observer) => {
+    const mutationCallback = (mutationList, observer) => {
         let childListChanged = false;
         for (const mutation of mutationList) {
             if (mutation.type === "childList") {
-                // console[logLevel](...loggerPrefix, "A child node has been added or removed.");
                 childListChanged = true;
-            } else if (mutation.type === "attributes") {
-                // console[logLevel](...loggerPrefix, `The ${mutation.attributeName} attribute was modified.`);
             }
         }
         if (childListChanged) {
@@ -517,31 +454,25 @@ const observeGridContainerContainer2 = ({ theme_name }) => {
     };
 
     // Create an observer instance linked to the callback function
-    const observer = new MutationObserver(mutaionCallback);
+    const observer = new MutationObserver(mutationCallback);
 
     // Start observing the target node for configured mutations
     if (targetNode) {
         observer.observe(targetNode, config);
         targetNode.classList.add('camouflage-observer-added');
-        console.log('observing....');
     }
 };
 setInterval(() => {
-    // console.log('adding observer');
     observeGridContainerContainer2({});
 }, 1000);
 ```
 
-### On filter updated - Enterprise theme
+### Re-run after filters are applied
 
 ```javascript
 document.addEventListener('on:facet-filters:updated', (event) => {
-    console.log('on:facet-filters:updated');
     window.CAMOUFLAGEE.startCamouflageProductGrid({ theme_name: '' });
 });
 ```
 
-
-
-
-
+Need help? Open the in-app chat or email raj@codecrux.dev.

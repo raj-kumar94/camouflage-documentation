@@ -1,16 +1,19 @@
 ---
-description: Custom configuration for product pages
+description: >-
+  JavaScript selectors (window.hide_oos_query_selectors and window.hide_oos_extras)
+  that tell Camouflage where your theme's variant picker is on the product page,
+  with a field-by-field reference.
 ---
 
 # 🎁 Product Page
 
 {% hint style="warning" %}
-**This page is for theme developers / agencies.** It explains the JavaScript configuration that tells Camouflage how your theme's variant picker is structured.
-
-Most merchants never touch this - selecting the right theme on the Camouflage **Setup** page covers it. If your theme isn't listed or doesn't behave correctly, [open the in-app chat](../troubleshooting.md) and our team will add the right config.
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
 {% endhint %}
 
-If Camouflage is not working on product pages, a simple Javascript configuration can be added to product pages in order to assist Camouflage to correctly identify the variant picker on the product pages. The configuration looks like the following. Note: You may need to update the configuration as per your theme's HTML structure.
+Selecting your theme on the Camouflage **Setup** page covers most stores. This configuration is useful when your theme is heavily customised or not on the list, and Camouflage cannot find the variant picker on the product page. It tells Camouflage which HTML elements hold the product options. Adjust the selectors to match your theme's HTML.
+
+## Example selector configuration
 
 ```javascript
 window.hide_oos_query_selectors = {
@@ -24,29 +27,35 @@ window.hide_oos_extras = {
   "target_parent2_element": false,
   "attribute_name": "value",
   "observer_selector": "variant-picker"
-}
+};
 ```
 
-**Where**
+## Where to add it
 
-`hide_oos_query_selectors` contains the query selectors to correct target the variant picker on the page and the variant options
+Send this configuration to our team via in-app chat or [raj@codecrux.dev](mailto:raj@codecrux.dev) and we'll add it to your store. Camouflage has to read it before it starts, so we load it in the right place for your theme.
 
-`hide_oos_extras` contains options to manipulate Camouflage's behaviour on the variant picker
+## Field reference
 
-`hide_oos_query_selectors.selector_type` - The nodename of the HTML tag which contains the product options (The HTML tag of the product options container) Eg: `span`, `div` etc. In case of `input`, use `radio` instead. Note : Some themes use custom tags to make the product options containers such as `custom-select`.
+`hide_oos_query_selectors` holds the selectors Camouflage uses to find the variant picker and its options. `hide_oos_extras` holds options that change how Camouflage behaves on that picker.
 
-`hide_oos_query_selectors.input_selector` - HTML tag in lowercase that holds the product option value. In case of selector/dropdown, the product option value is found in the option itself, in case of swatches, it might be found in some adjacent/parent label or `input` tag.&#x20;
+### hide\_oos\_query\_selectors
 
-`hide_oos_query_selectors.field_selector` - It is the CSS selector of the element which wraps a product options container.&#x20;
+`selector_type` - The node name of the HTML tag that holds the product options, for example `span` or `div`. For `input` tags, use `radio` instead. Some themes use custom tags for the options container, such as `custom-select`.
 
-`hide_oos_query_selectors.mainContainer` - CSS selector that uniquely identifies the variant picker for the given product.
+`input_selector` - The lowercase HTML tag that holds the option value. For dropdowns the value is on the `option` itself. For swatches it may be on an adjacent or parent `label` or `input` tag.
 
+`field_selector` - CSS selector of the element that wraps one product option (for example the Size fieldset).
 
+`mainContainer` - CSS selector that uniquely identifies the variant picker for this product.
 
-`hide_oos_extras.attribute_name` - The attribute name on `hide_oos_query_selectors.input_selector` that holds the variant option value. Eg: `value` or `data-value`
+### hide\_oos\_extras
 
-`hide_oos_extras.target_parent_element` - If it is set to true, the parent element of the `hide_oos_query_selectors.input_selector` will get hidden if `hide_oos_query_selectors.input_selector` is hidden
+`attribute_name` - The attribute on `input_selector` that holds the option value, for example `value` or `data-value`.
 
-`hide_oos_extras.target_parent2_element` - If it is set to true, the parent element of the parent element of the `hide_oos_query_selectors.input_selector` will get hidden if `hide_oos_query_selectors.input_selector` is hidden
+`target_parent_element` - If `true`, the parent of the option element is hidden along with it.
 
-`hide_oos_extras.observer_selector` - CSS selector to attach mutation observer to. The immediate children are checked for the mutation. Use it when the theme deletes and re-adds the variant picker on variant option change.
+`target_parent2_element` - If `true`, the grandparent of the option element is hidden along with it.
+
+`observer_selector` - CSS selector to attach a mutation observer to. Its immediate children are watched for changes. Use it when the theme deletes and re-adds the variant picker every time an option changes.
+
+Need a hand working out the selectors? Open the in-app chat or email raj@codecrux.dev with a product link.

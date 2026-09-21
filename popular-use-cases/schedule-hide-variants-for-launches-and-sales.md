@@ -1,104 +1,104 @@
 ---
 description: >-
-  Hide (or un-hide) specific variants automatically inside a date / time
-  window. Useful for sales, seasonal products, pre-launches, and restock
-  blackouts.
+  Hide chosen variants automatically between a start and end date and time, then
+  bring them back without lifting a finger. Useful for seasonal colours,
+  pre-launch products, limited-time bundles and restock blackouts.
 ---
 
 # Schedule hide variants for launches, sales & seasonal items
 
-Schedule a from-and-to date window during which a specific variant should be hidden. Outside the window, the variant behaves normally. No manual flip required.
+Schedule hide lets you pick a **From** and **To** date and time for specific variants. Inside that window the variants are hidden, exactly as if you had clicked **Always hide**. Before and after the window they behave normally. No need to remember to flip anything on launch day.
 
-<figure><img src="../.gitbook/assets/diagram-schedule-hide-timeline.svg" alt="A timeline showing a Christmas Red variant: visible before Nov 1, hidden between the From (Nov 1) and To (Dec 31) markers, and visible again afterwards - all automatic."><figcaption>Set a From and To date; Camouflage hides the variant inside the window and restores it after, on your store's clock.</figcaption></figure>
+<figure><img src="../.gitbook/assets/diagram-schedule-hide-timeline.svg" alt="A timeline showing a Christmas Red variant: visible before Nov 1, hidden between the From (Nov 1) and To (Dec 31) markers, and visible again afterwards - all automatic."><figcaption>Set a From and To date; Camouflage hides the variant inside the window and brings it back after.</figcaption></figure>
 
 Real-world scenarios:
 
-* **Seasonal colours.** "Christmas Red" should only be visible from Nov 1 → Dec 31. Hide it the rest of the year.
-* **Pre-launch reveal.** You've added a new SKU in advance but don't want it visible until launch day at 10:00 AM. Schedule it to be hidden until that moment.
-* **Limited-time sale variants.** A "Black Friday Bundle" SKU that disappears at 11:59 PM on Cyber Monday.
-* **Restock blackout windows.** Your supplier is rebuilding the Navy XL pipeline between Aug 15 → Aug 30. Hide the variant during that period so customers don't order what you can't ship.
-* **Region-aware drops.** A pre-launch that only opens to Australia on Day 1 - combine schedule hiding with [country rules](hide-specific-variants-based-on-countries.md) (see "Combining with other rules" below).
+* **Restock blackout.** Your supplier can't deliver "Navy / XL" between Aug 15 and Aug 30. Hide it for that period so nobody orders what you can't ship.
+* **Pre-launch reveal.** You added a new colourway in advance but it should only appear on launch day at 10:00 AM. Hide it from now until that moment.
+* **End of a limited offer.** A "Black Friday Bundle" should disappear at 11:59 PM on Cyber Monday. Hide it from then until far in the future.
+* **Seasonal colours.** Hide "Christmas Red" for the months you don't sell it.
+
+{% hint style="info" %}
+**Plan:** Schedule hide is part of picking specific variants, which needs a paid plan (**Basic** up to 5 products, **Pro** and **Enterprise** unlimited).
+{% endhint %}
 
 ## Before you start
 
-1. Make sure the theme setup is done correctly. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md).
-2. Make sure your Shopify store's timezone is set correctly in **Shopify admin → Settings → General → Standards and formats → Timezone**. Camouflage uses your store timezone (or each shopper's local timezone, depending on settings) when comparing against the schedule window.
-3. Go to the Camouflage app → `Hide specific variants` page → `Select variants individually` tab.
+1. Make sure the theme setup is done. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md).
+2. Check the time zone. The schedule dialog uses the **time zone of the computer (browser) of whoever sets the schedule**, and shows it at the top of the dialog. If a teammate in another country sets up the schedule, the times they enter are in their time zone, not your store's.
 
 ## Schedule-hide a variant
 
-1. Go to the Camouflage app → `Hide specific variants` page → `Select variants individually` tab.
-2. Search for the product.
-3. Click the **"Manage variants"** button.
-4. Select the variants you want to hide on a schedule.
-5. Click **"Schedule hide"** (sibling to "Always hide" and "Hide from countries").
-6. Enter a **From** date / time and a **To** date / time. Both are required.
-7. Click **Save**.
+1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Hide specific variants**.
+2. Open the **Select variants individually** tab, search for the product and click **Manage variants**.
+3. Select the variants. **Find variants by option** (Smart select) helps pick, for example, every "Christmas Red" variant at once.
+4. Click **Schedule hide…**.
+5. Check the **Time Zone** shown in the dialog, then set the **From** and **To** date and time. Both are required and **From** must be before **To**.
+6. Click **Schedule Hide**.
 
-While the current store time is between **From** and **To**, the selected variants will be treated as hidden - exactly as if you'd ticked "Always hide" - for the whole window. Outside that window, they behave normally.
+The variants get a **Scheduled** badge. After the **To** time passes the badge changes to **Expired** and the variant is no longer hidden.
 
 {% hint style="info" %}
-You can schedule far in the future. Many merchants set up the next quarter's seasonal calendar in one sitting - "Halloween" variants hidden until Oct 1, "Christmas" variants hidden until Nov 15, etc.
+Each variant has one schedule window. Scheduling the same variant again with new dates replaces its old window.
 {% endhint %}
+
+## Also take scheduled variants off your sales channels
+
+On its own, a scheduled hide removes the variant from your product pages. Shopify still sees the variant as published, so it can still appear in storefront search, collection filters and other sales channels.
+
+If [Publishing](remove-hidden-variants-from-search-and-collections.md) is on and **Scheduled hides** is turned on under Publishing > Settings > **Which rules also unpublish**:
+
+* The **Schedule hide…** dialog shows your sales channels as chips. Choose where the variant should be taken off sale.
+* At the **From** time the variants are unpublished from those channels, and at the **To** time they are published back, usually within a few minutes of the times you set.
+* If you untick every channel, the variants are only hidden on the storefront and nothing is unpublished.
 
 ## Common scheduling patterns
 
-### "Hide everywhere except inside a window" (limited-edition / sale)
+### Hide only inside a window (restock blackout, temporary pause)
 
-You want a variant **visible only** during the sale.
+Set **From** and **To** to the blackout dates. Outside the window the variant is visible.
 
-* Set the schedule to a date range *outside* the sale window. E.g. for a Black Friday sale (Nov 28 → Dec 1), set Schedule hide From `Jan 1` To `Nov 27`, then a second schedule from `Dec 2` To `Dec 31`.
-* Alternatively, use **Always hide** (always hidden) and **manually un-hide** when the sale begins. Less automation, but easier to picture.
+### Hide until a launch, then reveal automatically
 
-### "Hide only inside a window" (restock blackout / temporary pause)
+* **From:** now (or any time before today).
+* **To:** your launch moment, for example June 1, 10:00 AM.
 
-* Just set From and To to the blackout dates. Outside the window the variant is automatically visible again.
+At 10:00 AM on June 1 the variant appears on its own.
 
-### "Hide before a launch, then auto-reveal"
+### Hide after a date, for good
 
-* Set From far in the past (e.g. `2020-01-01`).
-* Set To to your launch moment (e.g. `2026-06-01 10:00`).
-* At 10:00 AM on June 1, the variant becomes visible automatically.
+* **From:** the cut-off date and time.
+* **To:** far in the future, for example 2099.
 
-### "Hide after a date forever"
+### Show a variant only during a sale
 
-* Set From to the cut-off date / time.
-* Set To far in the future (e.g. `2099-01-01`).
+Because each variant has one window, you can automate one side of the sale: schedule the hide from now until the sale starts, so the variant appears on sale day. When the sale ends, click **Always hide** (or set a new schedule starting at the end of the sale).
 
-## Also remove scheduled variants from search & collections
+## Worked example: Navy XL restock blackout
 
-By default a scheduled hide works the same way as the rest of Camouflage: the variant disappears from the product page during the window. Shopify still counts it as published, though, so it can still surface in storefront search, collection filters, and any other sales channels.
+1. **Select variants individually** > search "Harbor Hoodie" > **Manage variants**.
+2. In **Find variants by option**, tick Color = Navy and Size = XL, then **Select these 1**.
+3. Click **Schedule hide…**. The dialog shows **Time Zone: America/New_York**, which matches your store.
+4. **From:** Aug 15, 12:00 AM. **To:** Aug 30, 11:59 PM. Click **Schedule Hide**.
+5. The variant shows **Scheduled**. On Aug 15 it disappears from the product page; on Aug 31 it is back, and the badge reads **Expired**.
 
-If you have **Native Publishing** turned on, scheduled hides are covered too. When a window starts, Camouflage unpublishes the variant from the sales channels you manage, and when the window ends it publishes the variant right back. So a "Black Friday Bundle" that is scheduled to hide after Cyber Monday will also drop out of search and collections at that moment, and reappear on your next scheduled window with no manual step.
+## Make scheduled variants visible again early
 
-{% hint style="info" %}
-The channel change happens automatically around your **From** and **To** times. The product page hiding is still instant either way; Native Publishing is what also clears the variant from search, filters, and other channels during the window.
-{% endhint %}
+1. Open the product with **Manage variants**.
+2. Select the variants with a **Scheduled** badge.
+3. Click **Undo actions** and choose **Undo scheduled hide**.
 
-See [Remove hidden variants from search & collections](remove-hidden-variants-from-search-and-collections.md) to turn this on and pick which channels it manages.
+## Combining with other features
 
-## Make the hidden variants visible again
+* **Schedule + country:** schedule hide and [Hide from countries](hide-specific-variants-based-on-countries.md) can be set on the same variant. The variant is hidden if either applies.
+* **Many products at once:** global rules on the **Apply to variants across all products** tab **cannot be scheduled**. To schedule, select the variants per product as above, or open the in-app chat and our team will suggest the best approach for a large catalogue.
 
-You have two ways to revert:
+## Related
 
-* **Change the window.** Open the variant in the `Select variants individually` flow and edit the From / To dates.
-* **Remove the schedule entirely.** Select the variants again, click the 3 dots near the action buttons, and click **"Undo schedule hide"**.
-
-## Combining with other rules
-
-Schedule rules layer with all the other "Hide specific variants" features. Examples:
-
-* **Schedule + country**: A Halloween colourway visible only in the US from Sep 15 → Oct 31. Set both a schedule and a country list on the same variants.
-* **Schedule + customer tag**: A VIP early-access launch visible to `VIP`-tagged customers a week before everyone else (see [Show variants only to VIP / B2B / wholesale customers](show-variants-only-to-vip-or-b2b-customers.md)).
-* **Schedule + bulk rule**: Use the `Global hide rules` tab to schedule a rule that affects many products at once - e.g. "hide all `XS` variants of Sweatshirts during the manufacturing delay window."
-
-***
-
-### Related
-
-* [Hide specific variants regardless of inventory quantity](hide-specific-variants-regardless-of-inventory-quantity.md) - for permanent hides
-* [Hide specific variants based on countries](hide-specific-variants-based-on-countries.md) - country-aware hiding
-* [Hide variants in bulk regardless of inventory quantity](hide-variants-in-bulk-regardless-of-inventory-quantity.md) - apply a rule to many products at once
+* [Hide specific variants regardless of inventory quantity](hide-specific-variants-regardless-of-inventory-quantity.md) - for hides without an end date
+* [Hide specific variants based on countries](hide-specific-variants-based-on-countries.md)
 * [Remove hidden variants from search & collections](remove-hidden-variants-from-search-and-collections.md) - also clear scheduled variants from search, filters and other channels during the window
 
-**Need help?** If the schedule isn't behaving the way you expect, double-check Shopify's store timezone first. If that looks right, see [Troubleshooting](../troubleshooting.md) or open the in-app chat from your Camouflage dashboard.
+## Still stuck?
+
+If a schedule starts or ends at the wrong time, check the time zone shown in the **Schedule hide…** dialog first. Then see [Troubleshooting](../troubleshooting.md), or open the in-app chat from your Camouflage dashboard or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will help.

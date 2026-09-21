@@ -1,29 +1,43 @@
+---
+description: >-
+  How Camouflage works with third-party variant picker, swatch, inventory and
+  upsell apps: the built-in app dropdown in Setup, plus code examples for
+  multi-location inventory, Product Variant Reloaded, qikify quick views,
+  Frequently Bought Together and Rubik Swatch.
+---
+
 # ➕ Third party apps integration
 
-{% hint style="info" %}
-**For merchants:** if you're using a third-party variant-picker or swatch app, you usually don't need to add any code. Just go to the Camouflage app → **Setup** → pick the app from the **"Third party app integrations"** dropdown and Save. The snippets on this page are for developers handling apps that aren't yet on the dropdown - [open the in-app chat](../troubleshooting.md) and we'll usually have you sorted within a day.
+{% hint style="warning" %}
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
 {% endhint %}
 
-### Multi-location inventory
+{% hint style="info" %}
+**For merchants:** if you use a third-party variant picker or swatch app, you usually don't need any code. In Camouflage, open **Setup**, find **Third Party App Integration (Optional)**, pick your app from "Select the third party variant picker app if you are using any", and save. The list includes: **No app** (only the default theme), **Swatch King: Combined Listings**, **Pagefly**, **Globo color swatch / Product options**, **Ymq Product Options**, **Variant Option Product Options**, **Variant Wizard**, **Vario** and **Camouflage Variant Picker**.
+{% endhint %}
 
+The examples below are for apps that aren't on that list, or that change product data in ways Camouflage can't see on its own.
 
+## Where to add the code
+
+Send the code to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
+
+## Multi-location inventory app: show stock per region
+
+Useful when a location inventory app knows which warehouse serves which region, and shoppers should only see variants that are in stock in their region. `getCamouflageProduct` runs before Camouflage decides what to hide, so it can overwrite each variant's availability with the stock of the right locations.
 
 ```javascript
 const currentProductPageHandle = window.location.pathname.split('/').pop();
 let currentProductPageInventoryFetch = fetch(`https://api.locationinventory.info/inventory?shop=${window.Shopify?.shop}&handle=${window.location.pathname.split('/').pop()}`);
 window.getCamouflageProduct = async (currentProduct, hoosObj) => {
-    /** 
-     * Example:
-     * UK people should be able to see inventory of location 1234
-     * Rest of the world should see the inventory other than the location 112233
+    /**
+     * Example: shoppers on the /en-aus and /en-hk storefronts see stock from
+     * the China warehouses, everyone else sees the Singapore warehouse.
+     * Replace the location IDs with your own.
      */
     const response = currentProductPageHandle == currentProduct.handle ? await currentProductPageInventoryFetch : await fetch(`https://api.locationinventory.info/inventory?shop=${window.Shopify?.shop}&handle=${currentProduct.handle}`);
     const data = await response.json();
     let locationIds = [];
-    // if (window.location.href.includes('example.eu') || window.location.pathname.split('/')[0] === 'es-es') {
-    //     locationIds = [1234];
-    // }
-
     if (window.location.pathname.split('/').includes('en-aus')) {
         locationIds = [1122, 3344]; // China & Shenzhen Warehouse
     } else if (window.location.pathname.split('/').includes('en-hk')) {
@@ -32,22 +46,10 @@ window.getCamouflageProduct = async (currentProduct, hoosObj) => {
         locationIds = [5566]; // Singapore Warehouse
     }
 
-    // const locationsFound = data.variantLocations[0].inventoryLocations.filter(li => (locationIds.includes(li.location.id)));
-    // console.log({ locationsFound });
-    // if (!locationsFound) {
-    //     return currentProduct;
-    // }
-
     const available = {};
-    // console.group('multi location');
-    // console.debug(currentProduct);
     for (const v of data.variantLocations) {
         const shopifyVariant = currentProduct.variants.find(vrnt => vrnt.id == v.variant);
         if (!shopifyVariant) continue;
-
-        // if (shopifyVariant.title.toLowerCase().includes('digital')) {
-        //     continue;
-        // }
 
         const locationInventories = v.inventoryLocations.filter(li => (locationIds.includes(li.location.id)));
         if (locationInventories.length) {
@@ -64,24 +66,21 @@ window.getCamouflageProduct = async (currentProduct, hoosObj) => {
             shopifyVariant.available = false;
         }
     }
-    // console.groupEnd('multi location');
 
     if (hoosObj) {
         hoosObj.hide_oos_variant_qty = currentProduct.variants.map(v => v.inventory_quantity || 0);
         window.hide_oos_variant_qty = hoosObj.hide_oos_variant_qty;
-    } else {
-        console.debug(`Camouflage not found`);
     }
-    console.debug(available);
-    // currentProduct.variants = currentProduct.variants.filter(v => available[v.id]);
 
     return currentProduct;
 }
 ```
 
-
+For a setup that uses Shopify's own shipping profiles instead of an app, see [Multi-Location inventory setup](multi-location-inventory-setup.md).
 
 ## Product Variant Reloaded (PVR) app
+
+PVR adds variants from other products to the picker. This hook swaps in PVR's combined variant list (from its `#variantsJson` element) so Camouflage checks all of them.
 
 ```javascript
 window.camouflagePostSelectorsSet = ({ hoosObj }) => {
@@ -96,14 +95,10 @@ window.camouflagePostSelectorsSet = ({ hoosObj }) => {
             const pvrVariants = JSON.parse(pvrProductVariantsString);
             if (product.variants.find(v => v.id == pvrVariants[0].id)) {
                 product.variants = pvrVariants;
-            } else {
-                console.log(`Camouflage:: json not found - 1`);
             }
         } catch (error) {
             console.error(error);
         }
-    } else {
-        console.log(`Camouflage:: json not found - 2`);
     }
 
     product.from_function = true;
@@ -112,36 +107,38 @@ window.camouflagePostSelectorsSet = ({ hoosObj }) => {
 }
 ```
 
+## qikify quick views
 
+See the qikify examples on the Quick View page:
 
-### Qickify Quick Views
+{% content-ref url="quick-view.md" %}
+[quick-view.md](quick-view.md)
+{% endcontent-ref %}
 
-{% embed url="https://codecrux-dev.gitbook.io/camouflage-api-doc/configurations/quick-view#qickify-from-navigation" %}
+## Frequently Bought Together: hide sold-out variants from its dropdowns
 
-## Frequenty Bought Together | Hide from dropdown having value as variant ID
+<figure><img src="../.gitbook/assets/image (11).png" alt="A Frequently Bought Together widget on a product page: three T-shirt images, a total price, an Add selected to cart button, and a variant dropdown next to each product"><figcaption><p>Each product in the widget has its own variant dropdown whose option values are variant IDs</p></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (11).png" alt=""><figcaption></figcaption></figure>
+The widget's dropdowns use variant IDs as values, so the snippet disables every option whose variant isn't available and selects the first enabled one.
 
 ```javascript
 document.addEventListener('hoos:script2loaded', () => {
     if (!window.location.href.includes('/products/')) {
         return;
     }
-    // for all the featured products section
+    // every product row in the Frequently Bought Together widget
     document.querySelectorAll('.cbb-frequently-bought-selector-list li').forEach(featuredProduct => {
         let productHandle = featuredProduct.querySelector('a.cbb-frequently-bought-selector-link')?.getAttribute('href');
         if (!productHandle) {
             productHandle = window.location.pathname.split('/').pop();
         }
-        // console.log({ productHandle })
         if (!productHandle) return;
 
-        if (typeof CAMOUFLAGEE.getProductConfig !== 'function') {
+        if (typeof window.CAMOUFLAGEE?.getProductConfig !== 'function') {
             return;
         }
-        CAMOUFLAGEE.getProductConfig({productHandle: productHandle}).then(productConfig => {
+        window.CAMOUFLAGEE.getProductConfig({productHandle: productHandle}).then(productConfig => {
           const availableVariants = productConfig.availableVariants;
-        //   console.log({ availableVariants });
           const variantPicker = featuredProduct.querySelector('select.cbb-recommendations-variant-select');
           if (!variantPicker) return;
 
@@ -166,53 +163,12 @@ document.addEventListener('hoos:script2loaded', () => {
 });
 ```
 
+## Rubik Swatch
 
+Rubik Swatch renders its picker inside a shadow root. The full setup is on its own page:
 
-### Rubik Swatches
+{% content-ref url="handling-variant-picker-in-shadow-root-rubik-swatch.md" %}
+[handling-variant-picker-in-shadow-root-rubik-swatch.md](handling-variant-picker-in-shadow-root-rubik-swatch.md)
+{% endcontent-ref %}
 
-```json
-{
-  "hide_oos_query_selectors": {
-    "selector_type": "radio",
-    "input_selector": "radio",
-    "field_selector": "fieldset.rubik-swatch__option",
-    "mainContainer": "rubik-swatch"
-  },
-  "hide_oos_extras": {
-    "disabled": false,
-    "target_parent_element": true,
-    "target_parent2_element": false,
-    "observer_selector": ".rubik-swatch",
-    "render_global_hide_script": "yes"
-  }
-}
-```
-
-PDP Config
-
-```javascript
-window.getCamouflageProduct = (product, hoosObj) => {
-  hoosObj.mainContainer = document.querySelector('rubik-swatch')?.shadowRoot.querySelector('.rubik-swatch');
-
-  if (hoosObj.product.options_with_values) {
-      const options_with_values_flat_keys = {};
-      product.options_with_values.map(o => o.values).flat().forEach(item => {
-          options_with_values_flat_keys[item.id] = item;
-      });
-      product.options_with_values_flat_keys = options_with_values_flat_keys;
-  }
-  return product;
-}
-
-
-document.addEventListener('hoos:executed', (event) => {
-    setTimeout(() => {
-        const mainContainer = event.detail.mainContainer;
-        const style = document.getElementById('camouflage-custom-css-pdp');
-        if (style) {
-            // add the style before the mainContainer
-            mainContainer.parentNode.insertBefore(style, mainContainer);
-        }
-    }, 200);
-});
-```
+Need help with another app? Open the in-app chat or email raj@codecrux.dev.

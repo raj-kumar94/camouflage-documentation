@@ -19,8 +19,12 @@ You now have an exact, safe copy of your live theme. Anything you do in this dra
 
 ## Step 2: Enable Camouflage on the draft theme
 
-1. On the **draft** theme card, click **Customise**.
-2. In the customiser's left sidebar, click the **App embeds** icon (puzzle piece).
+**The quick way:** in Camouflage, go to **Setup > 2. Enable Camouflage**, choose your draft theme under **Select theme to activate**, click **Enable Camouflage**, then click **Save** in the theme editor. You'll see a warning that the selected theme isn't live - that's expected for a draft.
+
+**Or do it by hand in Shopify:**
+
+1. On the **draft** theme card, click **Customize**.
+2. In the theme editor's left sidebar, click the **App embeds** icon (puzzle piece).
 3. Find **"Camouflage sold variants"** and toggle it **on**.
 4. Click **Save** at the top right.
 
@@ -42,11 +46,11 @@ The preview link works for anyone - you can share it with a teammate to get a se
 
 ### Option B - Use a preview URL parameter
 
-If you already know the theme ID, you can append `?preview_theme_id=XXXXXX` to any storefront URL. The theme ID is in the URL of the customiser (`https://admin.shopify.com/...themes/XXXXXX/editor`).
+If you already know the theme ID, you can append `?preview_theme_id=XXXXXX` to any storefront URL. The theme ID is in the URL of the theme editor (`https://admin.shopify.com/...themes/XXXXXX/editor`).
 
 ## Step 4: Verify before going live
 
-Run through this short checklist on your draft:
+On the **2. Enable Camouflage** tab, click **Verify Installation** and pick your draft theme to run the automatic checks (see [Verify your installation](verify-installation.md)). Then run through this short checklist on your draft:
 
 * [ ] Sold-out variants on a single-option product (e.g. just sizes) behave correctly.
 * [ ] Sold-out variants on a multi-option product (e.g. Color × Size) behave correctly.
@@ -105,3 +109,7 @@ The Shopify preview link is publicly accessible if someone knows the URL, but it
 No. Camouflage is one subscription per store, and it applies to all themes (draft, live, archived) on that store.
 
 </details>
+
+## Need help testing?
+
+Open the in-app chat from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will help.

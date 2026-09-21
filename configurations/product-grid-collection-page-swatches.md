@@ -1,13 +1,19 @@
 ---
-description: Hide sold out swatches from collection page's product grids
+description: >-
+  Configure window.hide_oos_product_grid so Camouflage hides sold-out swatches on
+  collection page product cards, with ready-made configs for 25+ themes and
+  swatch apps, plus hooks for hiding cards, fixing the From price and swapping
+  card images.
 ---
 
 # 🎛️ Product Grid - Collection page swatches
 
 {% hint style="warning" %}
-**This page is for theme developers / agencies.** It describes the JSON / JavaScript configuration that lets Camouflage hide sold-out swatches on the **collection page** for a custom or unsupported theme.
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
+{% endhint %}
 
-Most merchants don't need to touch this - if you'd like our team to set up your theme for you, [open the in-app chat](../troubleshooting.md) and share your collection URL. We usually finish in less than a day.
+{% hint style="info" %}
+**For merchants on the Enterprise plan:** in Camouflage go to **Setup > Advance Setup > Storefront enhancements (Enterprise)** and turn on **Hide color swatches of sold-out / specifically selected variants from product cards on collection pages** and, if you want it, **Show the lowest available variant's price instead of product's lowest price**. Both may need the theme configuration on this page - reach out via in-app chat and our team will set it up.
 {% endhint %}
 
 {% hint style="info" %}
@@ -18,8 +24,8 @@ Global property name: <mark style="color:blue;">`window.hide_oos_product_grid`</
 
 ### Quick reference
 
-* [What needs to be configured](#h_required-properties)
-* Configuration is set via the **Customisations → Custom JS** field in your Camouflage admin, OR as a `window.hide_oos_product_grid = {...}` snippet in your theme.
+* [What needs to be configured](#required-properties)
+* Send your configuration to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
 * Once set, it auto-runs on collection pages. You can also call it explicitly - see [`window.CAMOUFLAGEE.startCamouflageProductGrid`](../popular-use-cases/hide-sold-out-color-swatches-from-collection-pages.md).
 
 ### Related pages
@@ -29,38 +35,36 @@ Global property name: <mark style="color:blue;">`window.hide_oos_product_grid`</
 * [Mutation Observer for restoring attributes](mutation-observer-for-restoring-attributes.md) - for themes that re-render the grid on every filter change
 
 {% hint style="info" %}
-To hide no image variant swatches, add this liquid code to the product card
+To hide swatches of variants without an image, add this Liquid code to the product card:
 
-```javascript
+```liquid
 <script type="application/json" class="camouflage-product">{{ card_product | json }}</script>
 ```
 {% endhint %}
 
+## Required properties
 
+To hide swatches on a collection page's product grid, Camouflage needs:
 
-To hide swatches on collection page's product grid, a couple of things are required:
-
-**`grid_container`** -> An unique CSS selector containing all the products in the collection or search result pages. This must be the immediate container of all product items that doesn't get replaced via AJAX
+**`grid_container`** -> A unique CSS selector containing all the products in the collection or search result pages. This must be the immediate container of all product items that doesn't get replaced via AJAX
 
 **`grid_item_container`** -> CSS selector that contains each product
 
 **`swatch_container`** -> CSS selector for the swatches container
 
-**`swatch_item`** -> CSS selector for each swatch item that contains its actual value. Eg: ...
+**`swatch_item`** -> CSS selector for each swatch item that contains its actual value. Eg: `span.product-block-options__item`
 
-**`swatch_data_attribute`** -> The CSS attribute that contains the swatch's value. Eg: data-value
+**`swatch_data_attribute`** -> The HTML attribute that contains the swatch's value. Eg: data-value
 
 **`target_parent`** -> If you see some gaps between swatches after some swatches get hidden, then set it to true, else set it to false
 
 **`handle_query`** -> CSS selector from the "grid\_item\_container" element that contains the product handle or product link in any attribute. Eg: a.product-link
 
-**`handle_query_attribute`**: Attribute on handle\_query that has the product handle or product link, eg: href or data-link
+**`handle_query_attribute`** -> Attribute on handle\_query that has the product handle or product link, eg: href or data-link
 
-**`options_to_hide`**: List of product options that you're interested in for Camouflage to hide.
+**`options_to_hide`** -> List of product option names whose swatches Camouflage should hide, for example `Color`.
 
-
-
-**Sample configuration that you can add to your theme.liquid:**
+### Sample configuration
 
 {% code overflow="wrap" %}
 ```javascript
@@ -84,8 +88,6 @@ To hide swatches on collection page's product grid, a couple of things are requi
 
 ```
 {% endcode %}
-
-##
 
 ## Camouflage configuration for themes
 
@@ -155,8 +157,6 @@ To hide swatches on collection page's product grid, a couple of things are requi
 }
 
 ```
-
-
 
 ### Impulse theme
 
@@ -271,8 +271,6 @@ document.addEventListener('collection:reloaded', function() {
 }
 ```
 
-
-
 ### With custom-product-container
 
 ```jsx
@@ -294,8 +292,6 @@ document.addEventListener('collection:reloaded', function() {
   ]
 }
 ```
-
-
 
 ### Impact 5.x
 
@@ -634,8 +630,6 @@ document.addEventListener('collection:reloaded', function() {
 
 ```
 
-
-
 ### Globo Swatch app
 
 ```json
@@ -658,9 +652,7 @@ document.addEventListener('collection:reloaded', function() {
 
 ```
 
-
-
-## Hide the whole product card if the variants are displayed as products
+## Hide the whole product card when variants are shown as separate cards
 
 ```javascript
 document.addEventListener('hoos:collection_swatch_executed', (event) => {
@@ -672,7 +664,7 @@ document.addEventListener('hoos:collection_swatch_executed', (event) => {
         availableVariants,
     } = event.detail;
 
-    const product_grid = window.camouflage_global_config.product_grid;
+    const product_grid = camouflageProductGridConfig;
 
     for (const swatch of swatches) {
         if (!swatch.classList.contains(product_grid.hide_class)) {
@@ -687,7 +679,7 @@ document.addEventListener('hoos:collection_swatch_executed', (event) => {
 });
 ```
 
-### For Dawn theme when product.options.length === 1
+### Dawn theme, products with one option
 
 ```javascript
 document.addEventListener('hoos:collection_swatch_executed', (event) => {
@@ -702,10 +694,10 @@ document.addEventListener('hoos:collection_swatch_executed', (event) => {
 
     if (product.options.length > 1) return;
 
-    const productLinkWithVariat = productGridItem.querySelector('.card__heading a')?.href;
-    if (!productLinkWithVariat) return;
+    const productLinkWithVariant = productGridItem.querySelector('.card__heading a')?.href;
+    if (!productLinkWithVariant) return;
 
-    const variantID = new URL(productLinkWithVariat).searchParams.get('variant');
+    const variantID = new URL(productLinkWithVariant).searchParams.get('variant');
     if (!variantID) return;
     const variantAvailable = availableVariants.find(v => v.id == variantID);
     if (!variantAvailable) {
@@ -714,26 +706,21 @@ document.addEventListener('hoos:collection_swatch_executed', (event) => {
 });
 ```
 
+## Fix the 'From' price on product cards
 
+The collection grid configuration must be present, even on themes without swatches. Add `grid_from_price_selector` (the element that shows the price) and, optionally, `strike_through_price_selector` (the crossed-out compare-at price). If the theme has no swatches, point `swatch_container` and `swatch_item` at any element inside the card, as in the Dawn example.
 
-
-
-
-
-## Fix 'From' price from the product cards
-
-The `product_grid` must be present. A dummy configuration can be added that should correctly identify the product grid to also the `grid_from_price_selector` selector
-
-Eg: Config for Dawn theme
+This fix runs only when **Show the lowest available variant's price instead of product's lowest price** is turned on in Camouflage (**Setup > Advance Setup > Storefront enhancements (Enterprise)**).
 
 ### Dawn theme
 
-<pre class="language-json"><code class="lang-json">{
+```json
+{
     "is_enabled": "yes",
     "grid_container": ".product-grid-container",
     "grid_item_container": ".card__information",
     "swatch_container": ".card__content",
-    <a data-footnote-ref href="#user-content-fn-1">"swatch_item": ".price",</a>
+    "swatch_item": ".price",
     "swatch_data_attribute": "data-option-item",
     "target_parent": false,
     "handle_query": ".card__heading a[href]",
@@ -744,14 +731,10 @@ Eg: Config for Dawn theme
       "Couleur",
       "Farbe"
     ],
-<a data-footnote-ref href="#user-content-fn-1">    </a>"grid_from_price_selector": "div.price--on-sale span.price-item.price-item--sale.price-item--last, div.price:not(.price--on-sale) span.price-item.price-item--regular",
+    "grid_from_price_selector": "div.price--on-sale span.price-item.price-item--sale.price-item--last, div.price:not(.price--on-sale) span.price-item.price-item--regular",
     "strike_through_price_selector": ".price__sale s.price-item.price-item--regular"
 }
-</code></pre>
-
-Enable the `fix_from_price` by ticking the following
-
-<figure><img src="../.gitbook/assets/image (29).png" alt=""><figcaption></figcaption></figure>
+```
 
 ### Impulse theme - fix from price
 
@@ -816,10 +799,8 @@ const updatePriceText = (pricesElem, variant, isSale) => {
     }
   }
 
-  // console.log('check-4', savingsSpan);
   for (const node of savingsSpan) {
     if (node.nodeType === Node.TEXT_NODE) {
-      // console.log('check-5', 'node.nodeType', node.nodeType, Node.TEXT_NODE, amount);
       const savingsSpanText = node.textContent.trim();
       const amountText = new Intl.NumberFormat(`${window.Shopify.locale}-${window.Shopify.country}`, {
         // style: 'currency',
@@ -828,7 +809,6 @@ const updatePriceText = (pricesElem, variant, isSale) => {
       }).format(amount);
       let replacedText = savingsSpanText.replace(/(\d+)?(\.|\,)?\d+/, amountText);
       node.textContent = replacedText;
-      // console.log('check-6', replacedText);
       break;
     }
   }
@@ -838,17 +818,14 @@ window.camouflagePostProductGridFunction = ({
   productGridItem, product, handle, availableOptions, allOptions, markedUnavailableOptions, availableVariants,
 }) => {
   const pricesElems = productGridItem.querySelectorAll('.card-information .price__regular .price-item--regular price-money');
-  // console.log('check-1', pricesElems);
   if (availableVariants.length) {
     const sortedVariants = availableVariants.sort((v1, v2) => Number(v1.price) - Number(v2.price));
     const leastPriceVariant = sortedVariants[0];
     const expensiveVariant = sortedVariants[sortedVariants.length - 1];
     if (leastPriceVariant.price === expensiveVariant.price) {
       // only 1 variant
-      // console.log('check-2', leastPriceVariant);
       updatePriceText(pricesElems[0], leastPriceVariant, Number(leastPriceVariant.compare_at_price || 0) > Number(leastPriceVariant.price));
     } else if (pricesElems.length === 2) {
-      // console.log('check-3', leastPriceVariant, expensiveVariant);
       updatePriceText(pricesElems[0], leastPriceVariant, false);
       updatePriceText(pricesElems[1], expensiveVariant, false);
     }
@@ -879,7 +856,9 @@ window.camouflagePostProductGridFunction = ({
 }
 ```
 
-### Custom fix - From price and other price
+### Custom price HTML with camouflagePreFixFromPriceV2
+
+When `window.camouflagePreFixFromPriceV2` is defined, Camouflage calls it with the cheapest available variant and pre-formatted amounts, and skips its own price replacement so you can write the price HTML yourself.
 
 ```javascript
 window.camouflagePreFixFromPriceV2 = (params, {
@@ -892,13 +871,11 @@ window.camouflagePreFixFromPriceV2 = (params, {
   savingsAmountFormatted,
   savingsAmountPercentage
 }) => {
-  // console.log("camouflagePreFixFromPriceV2:start");
 
   let currentPriceWithCurrency = camouflage_global_config.money_format.replace('{{amount}}', currentPriceFormatted);
   const compareAtAmountWithCurrency = compareAtAmountFormatted ? camouflage_global_config.money_format.replace('{{amount}}', compareAtAmountFormatted) : '';
-  // debugger;
   let priceHtml = '';
-  let fromText = window.Shopify.country === 'CA' ? 'From' : 'From';
+  const fromText = 'From'; // TODO: translate if needed
   
   const compareAtPrice = Number(leastAvailablePriceVariant.compare_at_price || 0);
   let savings = compareAtPrice ? compareAtPrice - Number(leastAvailablePriceVariant.price) : 0;
@@ -921,19 +898,15 @@ window.camouflagePreFixFromPriceV2 = (params, {
 
 ```
 
-
-
-## Update the \`+ n more\` text when some swatches are hidden
+## Update the "+ n more" text when some swatches are hidden
 
 ```javascript
 window.camouflagePostProductGridFunction = ({
-    productGridItem, product, handle, availableOptions, allOptions, markedUnavailableOptions, availableVariants,
+    productGridItem, product, availableOptions, camouflageProductGridConfig,
 }) => {
     const moreSwatchesElem = productGridItem.querySelector('.card__swatches span.text-end');
     if (!moreSwatchesElem) return;
 
-    
-    const camouflageProductGridConfig = window.camouflage_global_config.product_grid;
     const options_to_hide = camouflageProductGridConfig.options_to_hide || [];
     let option_to_hide;
     for (const option of options_to_hide) {
@@ -947,7 +920,6 @@ window.camouflagePostProductGridFunction = ({
     const swatches = productGridItem.querySelectorAll(`${camouflageProductGridConfig.swatch_container} ${camouflageProductGridConfig.swatch_item}`);
 
     let visibleSwatches = 0;
-    let hiddenSwatchCount = 0;
     const swatchCount = availableOptions[option_to_hide].length;
 
     for (let i = 0; i < swatches.length; i++) {
@@ -958,40 +930,37 @@ window.camouflagePostProductGridFunction = ({
 
     const moreSwatchesCount = swatchCount - visibleSwatches;
 
-    // console.log({ hiddenSwatchCount, moreSwatchesCount, visibleSwatches, swatchCount, product: product.id, handle: product.handle, swatches });
-
     if (!moreSwatchesCount || moreSwatchesCount < 0) {
-        // console.log(`Hide moreSwatchesElem`);
         moreSwatchesElem.style.display = 'none';
     } else {
-        // console.log(`Update moreSwatchesElem`, moreSwatchesCount);
         moreSwatchesElem.textContent = moreSwatchesElem.textContent.replace(/(\d+)?(\.|\,)?\d+/, moreSwatchesCount);
     }
-    // console.log(swatches);
 }
 ```
 
-## Restart Camouflage grid on DOM changes - MutationObserver
+## Re-run Camouflage when a product section is re-rendered
+
+Useful for sections that load their product cards after the page (for example "Recently viewed"). Replace the element ID with your section's container.
 
 ```javascript
 const camouflageGridOnDomChange = () => {
   // Select the parent element to observe
-  const parentElement = document.getElementById('RecentlyViewed-recently-viewed');
+  const parentElement = document.getElementById('RecentlyViewed-recently-viewed'); // TODO: update for your theme
+  if (!parentElement) return;
 
   // Define the callback function to execute when mutations are observed
   const callback = function (mutationsList, observer) {
-    let startCamouglageGrid = false;
+    let startCamouflageGrid = false;
     for (let mutation of mutationsList) {
       if (mutation.type === 'childList') {
         // Check if the child node is replaced
         if (mutation.addedNodes.length > 0) {
-          startCamouglageGrid = true;
+          startCamouflageGrid = true;
         }
       }
     }
-    console.log({ startCamouglageGrid });
 
-    if (startCamouglageGrid) {
+    if (startCamouflageGrid) {
       window.CAMOUFLAGEE.startCamouflageProductGrid({});
     }
   };
@@ -1005,9 +974,9 @@ const camouflageGridOnDomChange = () => {
 camouflageGridOnDomChange();
 ```
 
+## Replace a sold-out variant's image with an available variant's image on product cards
 
-
-## Replace the sold out variant's image with the available variant image on product cards
+For a longer version that keeps the theme's responsive image widths, see [Swapping product card images with available variants](swapping-product-card-images-with-available-variants.md).
 
 ```javascript
 // reset variant images on collection pages
@@ -1060,7 +1029,7 @@ window.camouflagePostProductGridFunction = ({
     // update image srcset
     if (img.srcset) {
         const srcSetArr = img.srcset.split(',').map(src => {
-            parts = src.split('?');
+            const parts = src.split('?');
             parts[0] = availableVariantImageSrc;
             return parts.join('?')
         });
@@ -1070,4 +1039,4 @@ window.camouflagePostProductGridFunction = ({
 }
 ```
 
-[^1]: 
+Need help? Open the in-app chat or email raj@codecrux.dev.

@@ -1,3 +1,7 @@
+---
+description: Answers to common Camouflage questions - setup, sold out vs unavailable, hiding specific variants, Publishing (unpublishing from sales channels), plans, quick views, performance, SEO and uninstalling.
+---
+
 # 🔎 FAQs
 
 {% hint style="info" %}
@@ -26,7 +30,7 @@ Go to **Shopify admin → Online Store → Themes**.
 
 You can find the theme name just below the "Last saved" information. Refer to the following screenshot:
 
-<img src=".gitbook/assets/find-theme-name (1).webp" alt="" data-size="original">
+<img src=".gitbook/assets/find-theme-name (1).webp" alt="Shopify admin Online Store > Themes page with the live theme name highlighted" data-size="original">
 
 </details>
 
@@ -36,9 +40,9 @@ You can find the theme name just below the "Last saved" information. Refer to th
 
 Navigate to **Shopify admin → Themes → Customise → App embeds icon (left sidebar) → Camouflage sold variants → toggle on → Save**.
 
-You can also use the **"Enable Camouflage"** button on the [Setup page](https://camouflage.codecrux.dev/) (Step 2) - it takes you directly into the theme customiser with the Camouflage embed pre-selected. If that doesn't work, follow the manual steps above or reach out via chat / email.
+You can also use the **"Enable Camouflage"** button in Camouflage on **Setup > 2. Enable Camouflage** - it takes you directly into the theme customiser with the Camouflage embed pre-selected. If that doesn't work, follow the manual steps above or reach out via chat / email.
 
-<figure><img src=".gitbook/assets/activate-camouflage.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/activate-camouflage.webp" alt="Theme editor App embeds panel with the Camouflage sold variants embed switched on"><figcaption>Switch on <strong>Camouflage sold variants</strong> in App embeds, then Save.</figcaption></figure>
 
 For the full walkthrough, see [Step 2: Activate Camouflage in the theme](camouflage-setup-guide/activate-camouflage.md).
 
@@ -99,9 +103,9 @@ See: [Hide Unavailable variants but not sold-out variants](popular-use-cases/hid
 
 <summary>How do I hide specific variants of a product?</summary>
 
-After the basic setup is done on the Setup page, go to the [Hide specific variants](https://camouflage.codecrux.dev/hide-specific-variants?tab=individual) page. Search for the product, click **Manage Variants**, pick the variants you want hidden, and click **Always hide**.
+After the basic setup is done on the Setup page, open **Hide specific variants > Select variants individually** in Camouflage. Search for the product, click **Manage variants**, pick the variants you want hidden (or use **Find variants by option**), and click **Always hide**. Picking variants needs a paid plan.
 
-To unhide: select those variants, click the 3 dots near the action buttons, then click **Undo always hide**.
+To unhide: select those variants, open the **Undo actions** menu and click **Undo always hide**. To keep a variant visible no matter what, use **Always show**.
 
 Full walkthrough: [Hide specific variants regardless of inventory quantity](popular-use-cases/hide-specific-variants-regardless-of-inventory-quantity.md).
 
@@ -111,9 +115,11 @@ Full walkthrough: [Hide specific variants regardless of inventory quantity](popu
 
 <summary>How does the "hide specific variants" feature work behind the scenes?</summary>
 
-Camouflage marks the variant as sold-out for the storefront - it doesn't delete or modify the variant in Shopify. The variant still exists in your admin; it just doesn't appear in the picker for shoppers.
+Camouflage saves your choice on the product and hides the variant on your storefront - it doesn't delete or change the variant in Shopify. The variant still exists in your admin; it just doesn't appear in the picker for shoppers.
 
-One thing to keep in mind: the variant is still technically buyable via direct cart URL. If you have your variants exposed via a different surface (a search-results widget from another app, an external feed, etc.) and a shopper had previously added the variant to their cart, the order could still go through. To block those purchases too, enable [checkout validation](popular-use-cases/block-hidden-variants-at-checkout.md).
+If **Publishing** is on (and "Variants you picked by hand" is ticked), Camouflage also **unpublishes** the variant from your sales channels, so it leaves search, filters and collections too, and republishes it when you undo.
+
+Without Publishing, the variant is still technically buyable via direct cart URL. If you have your variants exposed via a different surface (a search-results widget from another app, an external feed, etc.) and a shopper had previously added the variant to their cart, the order could still go through. To block those purchases too, enable [checkout validation](popular-use-cases/block-hidden-variants-at-checkout.md).
 
 </details>
 
@@ -123,7 +129,7 @@ One thing to keep in mind: the variant is still technically buyable via direct c
 
 By default, yes - Camouflage hides variants on your storefront, but a shopper who added the item to their cart earlier, follows a direct link, or comes through another sales channel (Google, Facebook, etc.) could still check out with it.
 
-To close that door, enable **checkout validation**: Camouflage then re-checks the cart at checkout and blocks the purchase of any variant your rules say should be hidden, with an error message.
+To close that door, enable **checkout validation**: Camouflage then re-checks the cart at checkout and blocks the purchase of variants hidden with Always hide, Hide in countries or a global rule, with an error message. Schedule hide and sold-out hiding are not checked at checkout.
 
 Setup guide: [Block hidden variants at checkout](popular-use-cases/block-hidden-variants-at-checkout.md).
 
@@ -133,9 +139,11 @@ Setup guide: [Block hidden variants at checkout](popular-use-cases/block-hidden-
 
 <summary>How quickly does Camouflage react to inventory changes?</summary>
 
-As soon as a variant sells out (or comes back in stock), Camouflage picks it up on the **next page load** - there's nothing to sync on our side, because Camouflage reads the product data Shopify already sends to the page.
+**On your storefront:** as soon as a variant sells out (or comes back in stock), Camouflage picks it up on the **next page load**, because it reads the product data Shopify already sends to the page.
 
-The only delay you might notice is Shopify's own page caching: after an inventory change, Shopify's CDN can serve the previous copy of a product page for roughly **2–5 minutes**. Shoppers loading the page after that see the updated picker. A hard refresh (`Cmd/Ctrl + Shift + R`) shows you the fresh state immediately.
+**With Publishing on:** paid plans unpublish and republish sold-out variants within moments of the stock change. On the Free plan, and for other rules, Camouflage re-checks your whole store every 24 hours by default. You can click **Sync now** on the Publishing page any time.
+
+The only delay you might notice is Shopify's own page caching: after an inventory change, Shopify's CDN can serve the previous copy of a product page for roughly **2-5 minutes**. Shoppers loading the page after that see the updated picker. A hard refresh (`Cmd/Ctrl + Shift + R`) shows you the fresh state immediately.
 
 </details>
 
@@ -158,7 +166,7 @@ Yes.
 
 **Step 1:** Enable the Availability filter in Shopify's free **Search & Discovery** app.
 
-**Step 2:** Open the Camouflage app → Setup → **Advance Setup** tab → tick **"Filter sold out variants from Collection pages"** → Save.
+**Step 2:** Open the Camouflage app → Setup → **Advance Setup** tab → switch on **"Hide sold-out products from collection pages"** (under **Where Camouflage runs**) → Save.
 
 [Live demo](https://camouflage-demo.myshopify.com/collections/all?filter.v.availability=1) (password: `camouflage`)
 
@@ -210,7 +218,9 @@ Native Publishing works on **every plan**. What changes is how far it reaches:
 | Pro        | 5,000 products       | Online Store + others | ✅                      |
 | Enterprise | 20,000 products      | Online Store + others | ✅                      |
 
-If you go past your plan's product limit, those extra variants are **still hidden on your storefront** - they just aren't taken off your sales channels, and you'll see an upgrade prompt. Nothing breaks; you only lose the sales-channel step for the products above the limit. [Compare plans](https://camouflage.codecrux.dev/upgrade).
+If your store has more products than your plan covers, Publishing settings become a read-only preview and you'll see an upgrade prompt. Nothing breaks: sold-out variants are **still hidden on your storefront**. Compare plans on the **Upgrade** page in Camouflage, or see [Plans and pricing](overview/plans-and-pricing.md).
+
+Sold-out changes are applied the moment stock changes on paid plans; the Free plan re-checks every 24 hours.
 
 </details>
 
@@ -258,7 +268,7 @@ Two common causes:
 
 **1. The app embed is not enabled in your live theme.** The customiser preview runs the embed for that preview session even if it's not saved - but the live store needs the embed switched on and saved. Go to **Shopify admin → Themes → Customise (your live theme) → App embeds → Camouflage sold variants → toggle on → Save**.
 
-**2. The product has 2 or 3 option axes (e.g. Color and Size).** Multi-option variant hiding requires the upgraded plan - Camouflage offers a 14-day free trial. Open the in-app **Pricing** page from the Camouflage dashboard to start the trial.
+**2. The product has 2 or 3 option axes (e.g. Color and Size).** Multi-option variant hiding requires the upgraded plan - Camouflage offers a 14-day free trial. Open the **Upgrade** page in Camouflage to start the trial.
 
 Still doesn't work? See [Troubleshooting](troubleshooting.md).
 
@@ -324,7 +334,7 @@ If none of these fix it, see [Troubleshooting](troubleshooting.md).
 
 Run through this checklist - it catches nearly every case:
 
-1. **Hard-refresh the page** and wait 2–5 minutes - Shopify's CDN may still be serving the old copy.
+1. **Hard-refresh the page** and wait 2-5 minutes - Shopify's CDN may still be serving the old copy.
 2. **Check the action you picked on the Setup page.** If it's *Strike-through*, *Disable* or *Append text*, the variant is supposed to stay visible - just unselectable. Only the *Hide* action removes it. See [Choosing what happens to sold-out variants](overview/choosing-a-sold-out-variant-action.md).
 3. **Confirm the app embed is on** in the theme you're looking at (Themes → Customise → App embeds → Camouflage sold variants → on → Save).
 4. **Confirm the Setup page's theme dropdown matches your current theme** - Camouflage's configuration depends on it.
@@ -343,7 +353,7 @@ Still showing? Open the in-app chat with the product link - we'll take it from t
 
 <summary>Does Camouflage work in product quick views?</summary>
 
-Yes. Open the Camouflage app → Setup → **Advance Setup** tab → tick **"Enable Camouflage in the quick view"** and Save.
+Yes. Open the Camouflage app → Setup → **Advance Setup** tab → switch on **"Apply to Quick View"** (under **Where Camouflage runs**) and Save. It works on free Shopify 2.0 themes out of the box; paid themes may need a quick setup from our team.
 
 If it doesn't work out of the box, see [Hide sold out variants from Quick views](popular-use-cases/hide-sold-out-variants-from-quick-views.md) or open the in-app chat - most quick-view setups take us less than a day.
 
@@ -353,7 +363,7 @@ If it doesn't work out of the box, see [Hide sold out variants from Quick views]
 
 <summary>Does Camouflage work in a Featured Product section (home page, landing pages, etc.)?</summary>
 
-Yes. Open the Camouflage app → Setup → **Advance Setup** tab → tick **"Enable Camouflage in featured product"** and Save.
+Yes. Open the Camouflage app → Setup → **Advance Setup** tab → switch on **"Apply to Featured Product blocks"** (under **Where Camouflage runs**) and Save.
 
 If it doesn't work out of the box, open the in-app chat and share the page URL - we'll have it sorted quickly.
 
@@ -385,7 +395,7 @@ Camouflage is built to be light:
 
 * The script is small and loads from Shopify's CDN.
 * It runs after your page's content is visible - sold-out variants disappear or get a strike-through smoothly rather than holding up the page.
-* No backend calls happen between your storefront and our servers during page load. Camouflage uses the data Shopify already sends to the page.
+* Your storefront never waits on our servers: Camouflage uses the data Shopify already sends to the page. (Publishing runs in the background on Shopify's side and adds nothing to page load.)
 
 If you're seeing slowness on your storefront and suspect Camouflage, open the in-app chat and share the page URL. We're happy to look at it.
 
@@ -427,9 +437,13 @@ Camouflage stops running immediately. Your settings stay saved - toggle it back 
 
 <summary>If I uninstall the app, will the hidden variants show again?</summary>
 
-Yes. Camouflage hides variants at page-render time, not by deleting or modifying anything in Shopify. Uninstalling removes the page-render layer and every variant becomes visible again.
+**On your storefront, yes.** Storefront hiding happens when the page loads, so uninstalling removes it and those variants become visible again.
 
-If you have specific variants marked **"Always hide"** in the Camouflage app, those settings stay saved on our side for a while in case you reinstall - but they won't have any effect while the app is uninstalled.
+{% hint style="warning" %}
+**If you use Publishing, run Undo everything first.** Variants Camouflage **unpublished** from your sales channels stay unpublished after you uninstall, because the app can no longer republish them. Open **Publishing > Settings > Undo everything**, wait for it to finish, then uninstall. If you already uninstalled, contact us and we'll help.
+{% endhint %}
+
+Your picks (like **Always hide**) stay saved on our side for a while in case you reinstall, but they have no effect while the app is uninstalled.
 
 </details>
 
@@ -439,4 +453,4 @@ If you have specific variants marked **"Always hide"** in the Camouflage app, th
 
 * Run through [Troubleshooting](troubleshooting.md) - many setup-time issues are covered there with click-by-click fixes.
 * Skim the [Glossary](glossary.md) if a term in the docs is unfamiliar.
-* Open the **in-app chat** from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev). We're fast.
+* Open the **in-app chat** in Camouflage, or email [raj@codecrux.dev](mailto:raj@codecrux.dev). We're fast.

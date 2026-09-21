@@ -1,45 +1,58 @@
+---
+description: >-
+  Connect Camouflage to a theme's quick view popup so sold-out variants are
+  hidden there too: the initCamouflageQuickViewUsingProductHandle function, the
+  window.hide_oos_quick_view configuration, and examples for popular themes and apps.
+---
+
 # ⚡ Quick View
 
 {% hint style="warning" %}
-**This page is for theme developers / agencies.** It describes the JavaScript configuration that connects Camouflage to a theme's **quick view** (the popup variant picker on collection cards).
-
-Most merchants don't need to touch this - if your theme is a Shopify free 2.0 theme, just tick the "**Enable Camouflage in the quick view**" checkbox in the Camouflage app → Setup → Advance Setup. If that doesn't work for your theme, [open the in-app chat](../troubleshooting.md) and we'll set it up.
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
 {% endhint %}
 
 {% hint style="info" %}
-**Property name:&#x20;**<mark style="color:blue;">**quick\_view**</mark>
+**For merchants:** turn on **Apply to Quick View** in Camouflage under **Setup > Advance Setup > Where Camouflage runs**. It works on free Shopify 2.0 themes (Dawn, Refresh). Paid themes may need our help - chat with us.
+{% endhint %}
+
+A quick view is the popup variant picker that opens from a product card on collection pages. Camouflage needs to know when a quick view opens and which product it belongs to. Use one of the two methods below. The **Apply to Quick View** setting must be on for Camouflage to run on quick views.
+
+{% hint style="info" %}
+**Property name:** <mark style="color:blue;">**quick\_view**</mark>
 
 Global property name: <mark style="color:blue;">`window.hide_oos_quick_view`</mark>
 {% endhint %}
 
-## Configuring Camouflage for quick views&#x20;
+## Where to add the code
 
-## Method 1: Using Javascript function call
+Send the configuration or code to our team via in-app chat or raj@codecrux.dev and we'll add it to your store.
 
+## Method 1: Call Camouflage when the quick view opens
 
-
-Call the following method whenever a quick view is triggered or a quick view trigger button is pressed:
+Call this function whenever a quick view opens or its trigger button is pressed:
 
 ```javascript
 if (typeof window.CAMOUFLAGEE?.initCamouflageQuickViewUsingProductHandle === "function") {
-    window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-        product_handle: '<current product handle or link>', // eg: iphone-15
-        quick_view_variants_container: '<css selector for the quick view>' // eg: #quickview-product-123456789
-    });
+  window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
+    product_handle: '<current product handle or link>', // eg: iphone-15
+    quick_view_variants_container: '<css selector for the quick view>' // eg: #quickview-product-123456789
+  });
 }
 ```
 
 **Where**
 
-`product_handle` - Product's handle or link
+`product_handle` (or `productHandle`) - The product's handle or URL.
 
-`quick_view_variants_container` - CSS selector where the quick view can be identified uniquely for each product
+`quick_view_variants_container` - CSS selector or element that uniquely identifies the quick view for this product. The tokens `{product_id}` and `{product_handle}` are replaced with the product's values.
 
+`is_quick_view_cached` - Optional. If `true`, Camouflage runs only the first time a quick view opens for a product. Use it when the theme keeps the quick view in the page after closing it.
 
+You can also pass `hide_oos_query_selectors` and `hide_oos_extras` when the quick view's picker is structured differently from the product page (see the Boost example below).
 
-## Method 2: Using Javascript configuration configuration
+## Method 2: Configure Camouflage with window.hide\_oos\_quick\_view
 
-You can set a window object `hide_oos_quick_view` for Camouflage to automatically work on quick views.
+Set `window.hide_oos_quick_view` and Camouflage watches for clicks on the quick view button by itself.
 
 ```javascript
 window.hide_oos_quick_view = {
@@ -50,28 +63,32 @@ window.hide_oos_quick_view = {
   "product_handle_from_quick_elem": "",
   "product_handle_attribute": "data-product-url",
   "is_quick_view_cached": false
-}
+};
 ```
 
-**Where**&#x20;
+**Where**
 
-`is_enabled` - If set to yes, Camouflage will initiate the quick view variants hiding.
+`is_enabled` - If set to `yes`, Camouflage hides variants in quick views.
 
-`quickview_body_container` - CSS selector where all quick views can be found. Usually, it is set to `body`
+`quickview_body_container` - CSS selector of the element that contains all quick view buttons. Usually `body`.
 
-`quickview_elem_selector` - The CSS selector that triggers the quick view
+`quickview_elem_selector` - CSS selector of the button or link that opens the quick view.
 
-`product_handle_from_quick_elem` - If `quickview_elem_selector` doesn't contain the product's handle or URL, then a Javascript CSS query selector can be used keeping `quickTriggerElem` as the quick view trigger tag/element. If the quick view trigger element contains the product handle/URL, its value will be an empty string. Eg: `product_handle_from_quick_elem` can be `quickTriggerElem.closest('product-item').querySelector('a.product-title')`&#x20;
+`product_handle_from_quick_elem` - Leave empty if the quick view button itself holds the product handle or URL. Otherwise, a JavaScript expression that finds the element holding it, where `quickTriggerElem` is the clicked button. Eg: `quickTriggerElem.closest('product-item').querySelector('a.product-title')`
 
-`product_handle_atttibute` - The attribute of the element that contains the product's handle or URL. Eg: `href` or `data-product-url`
+`product_handle_attribute` - The attribute that holds the product's handle or URL. Eg: `href` or `data-product-url`
 
-`quick_view_variants_container` - CSS query selector of the quick view modal container where the variant picker can be located.
+`quick_view_variants_container` - CSS selector of the quick view popup where the variant picker is. Supports `{product_id}` and `{product_handle}`.
 
-## Configuration examples for themes:
+`is_quick_view_cached` - See Method 1.
+
+## Quick view configuration examples by theme
+
+The JSON examples below are values for `window.hide_oos_quick_view` (Method 2). Theme versions change their HTML, so check the selectors against your theme.
 
 ### Symmetry
 
-```jsx
+```json
 {
   "is_enabled": "yes",
   "quickview_body_container": "#content",
@@ -85,7 +102,7 @@ window.hide_oos_quick_view = {
 
 ### Turbo
 
-```jsx
+```json
 {
   "is_enabled": "yes",
   "quickview_body_container": "body",
@@ -97,12 +114,9 @@ window.hide_oos_quick_view = {
 }
 ```
 
-
-
 ### Showcase
 
-```javascript
-
+```json
 {
   "is_enabled": "yes",
   "quickview_body_container": "body",
@@ -116,9 +130,9 @@ window.hide_oos_quick_view = {
 
 ### Enterprise
 
-```jsx
+```json
 {
-"is_enabled": "yes",
+  "is_enabled": "yes",
   "quickview_body_container": "body",
   "quickview_elem_selector": "button.js-quick-add",
   "quick_view_variants_container": "quick-add-drawer",
@@ -131,7 +145,6 @@ window.hide_oos_quick_view = {
 ### Palo Alto
 
 ```json
-
 {
   "is_enabled": "yes",
   "quickview_body_container": "body",
@@ -192,49 +205,34 @@ document.addEventListener('quickview:open', function(evt) {
 });
 ```
 
-
-
 ### Be Yours
 
-**Quick view config**
-
-```json
-{
-    "is_enabled": "no",
-    "quickview_body_container": "#ProductGridContainer",
-    "quickview_elem_selector": "quick-view-drawer .quick-view__summary",
-    "quick_view_variants_container": "quickTriggerElem.parentElement",
-    "product_handle_from_quick_elem": "quickTriggerElem.parentElement.querySelector('.quick-view')",
-    "product_handle_attribute": "data-product-url",
-    "is_quick_view_cached": false
-}
-```
-
-**Global JS**
+Be Yours places the variant picker right next to the quick view button, so the container is found from the clicked element with a click handler instead of a config object.
 
 ```javascript
-const config = camouflage_global_config.quick_view;
-const container = document.querySelector(config.quickview_body_container || 'body') || document;
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.querySelector('#ProductGridContainer') || document.body;
 
-container.addEventListener("click", (event) => {
-    let quickTriggerElem = event.target.closest(config.quickview_elem_selector);
+  container.addEventListener('click', (event) => {
+    const quickTriggerElem = event.target.closest('quick-view-drawer .quick-view__summary');
     if (!quickTriggerElem) return;
 
-    // eslint-disable-next-line no-eval
-    const productHandleElem = config.product_handle_from_quick_elem ? eval(config.product_handle_from_quick_elem) : quickTriggerElem;
-    const productHandle = productHandleElem.getAttribute(config.product_handle_attribute).split('/').pop().split('?')[0];
-    const quick_view_variants_container = productHandleElem.parentElement;
+    const productHandleElem = quickTriggerElem.parentElement.querySelector('.quick-view');
+    const productUrl = productHandleElem?.getAttribute('data-product-url');
+    if (!productUrl) return;
+
     window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-        productHandle: productHandle,
-        quick_view_variants_container: quick_view_variants_container,
-        is_quick_view_cached: config.is_quick_view_cached,
+      productHandle: productUrl.split('/').pop().split('?')[0],
+      quick_view_variants_container: productHandleElem.parentElement,
+      is_quick_view_cached: false,
     });
+  });
 });
 ```
 
 ### Woodstock
 
-```javascript
+```json
 {
     "is_enabled": "yes",
     "quickview_body_container": "#content",
@@ -248,7 +246,7 @@ container.addEventListener("click", (event) => {
 
 ### Reformation
 
-```javascript
+```json
 {
     "is_enabled": "yes",
     "quickview_body_container": "body",
@@ -288,140 +286,97 @@ container.addEventListener("click", (event) => {
 }
 ```
 
-##
+## Fire your own quick view event from the theme
 
-## Custom - Fire a quick view event from the theme
+Useful when your theme opens quick views with its own JavaScript and has no event Camouflage can listen for.
 
-#### Add the code to the theme where the quick views are being handled
+### Step 1: Dispatch an event where the theme opens the quick view
 
 ```javascript
-let camouflageProductHandle = evt.target.closest('.grid-product')?.getAttribute('data-product-handle');
-let camoflageProductId = evt.target.closest('.grid-product')?.getAttribute('data-product-id');
-let camouflageVariantContainer = document.getElementById(`QuickShopModal-${camoflageProductId}`);
-const hoosEvent = new CustomEvent('hoos:quickview', { detail: { productHandle: camouflageProductHandle, productId: camoflageProductId, variantsContainer: camouflageVariantContainer } });
+// inside the theme's quick view open handler (evt is the click event)
+const camouflageProductHandle = evt.target.closest('.grid-product')?.getAttribute('data-product-handle');
+const camouflageProductId = evt.target.closest('.grid-product')?.getAttribute('data-product-id');
+const camouflageVariantContainer = document.getElementById(`QuickShopModal-${camouflageProductId}`);
+document.dispatchEvent(new CustomEvent('camouflage:theme-quickview-open', {
+  detail: { productHandle: camouflageProductHandle, variantsContainer: camouflageVariantContainer }
+}));
 ```
 
-#### Camouflage's configuration
+### Step 2: Start Camouflage when the event fires
 
 ```javascript
-document.addEventListener('hoos:quickview', (event) => {
-    const { productHandle, productId, variantsContainer } = event.detail;
-    if (!variantsContainer || !productHandle) {
-        console.log(`Variant container or product Handle not found for product id`);
-        return;
-    }
-    if (typeof window.CAMOUFLAGEE !== 'undefined' && typeof window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle === 'function') {
-        window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-            productHandle: productHandle,
-            quick_view_variants_container: variantsContainer,
-            is_quick_view_cached: false
-        });
-    }
+document.addEventListener('camouflage:theme-quickview-open', (event) => {
+  const { productHandle, variantsContainer } = event.detail;
+  if (!variantsContainer || !productHandle) return;
+  if (typeof window.CAMOUFLAGEE?.initCamouflageQuickViewUsingProductHandle === 'function') {
+    window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
+      productHandle: productHandle,
+      quick_view_variants_container: variantsContainer,
+      is_quick_view_cached: false
+    });
+  }
 });
 ```
+
+{% hint style="info" %}
+Use your own event name as above. `hoos:quickview` is handled by Camouflage in a different way (see [Global Functions & Events](../fundamentals/events/README.md)).
+{% endhint %}
 
 ## App integrations
 
-### **qikify Quick View Popups**
+### qikify Quick View Popups
 
-```jsx
-document.addEventListener('DOMContentLoaded', () => {
-  document.addEventListener('qview-after-open', (event) => {
-    const productHandle = event.detail.handle;
-    window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-      productHandle: productHandle,
-      quick_view_variants_container: '.qview-variants .qview-fields',
-      is_quick_view_cached: false
-    });
+qikify renders its quick view with a dropdown, so the selectors are passed with the call.
+
+```javascript
+const qikifySelectors = {
+  "selector_type": "select",
+  "input_selector": "select",
+  "field_selector": ".qview-variants .qview-fields select",
+  "mainContainer": "body"
+};
+
+document.addEventListener('qview-after-open', (event) => {
+  window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
+    productHandle: event.detail.handle,
+    quick_view_variants_container: '.qview-variants .qview-fields',
+    is_quick_view_cached: false,
+    hide_oos_query_selectors: qikifySelectors
   });
-
-  // set the selector
-  setTimeout(() => {
-    // for quick views
-    window.camouflage_global_config.hide_oos_query_selectors = {
-      "selector_type": "select",
-      "input_selector": "select",
-      "field_selector": ".qview-variants .qview-fields select",
-      "mainContainer": "body"
-    }
-  }, 1000);
 });
 ```
 
+### qikify quick view opened from the navigation menu
 
-
-### Qickify from navigation
+Same as above, but the quick view buttons are on product cards (`.qview-button`) and in the menu (`.tmenu_product_quickview`), so the handle is read from the clicked element.
 
 ```javascript
-
-setTimeout(() => {
-  // for quick views
-  window.camouflage_global_config.hide_oos_query_selectors = {
-    "selector_type": "select",
-    "input_selector": "select",
-    "field_selector": ".qview-variants .qview-fields",
-    "mainContainer": "body"
-  }
-}, 1500);
-
-// quick view configuration
-{
-  "is_enabled": "yes",
-  "quickview_body_container": "body",
-  "quickview_elem_selector": "div.qview-button",
-  "quick_view_variants_container": ".qview-variants .qview-fields",
-  "product_handle_from_quick_elem": "quickTriggerElem.closest('.card__inner')",
-  "product_handle_attribute": "data-href",
-  "is_quick_view_cached": false
-}
-
-const startCamouflageQuickView = () => {
-  document.querySelectorAll('.qview-button').forEach(qview => {
-    qview.addEventListener('click', (event) => {
-      console.log('clided');
-      const handleItem = event.target.closest('.card__inner');
+const startCamouflageQikify = (buttonSelector, linkSelector, handleAttribute) => {
+  document.querySelectorAll(buttonSelector).forEach((button) => {
+    button.addEventListener('click', (event) => {
+      const handleItem = event.target.closest(linkSelector);
       if (!handleItem) return;
-      const handle = handleItem.getAttribute('data-href').split('?')[0].split('/').pop();
       window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-        productHandle: handle,
+        productHandle: handleItem.getAttribute(handleAttribute).split('?')[0].split('/').pop(),
         quick_view_variants_container: '.qview-variants .qview-fields',
-        is_quick_view_cached: false
+        is_quick_view_cached: false,
+        hide_oos_query_selectors: {
+          "selector_type": "select",
+          "input_selector": "select",
+          "field_selector": ".qview-variants .qview-fields select",
+          "mainContainer": "body"
+        }
       });
     });
-  })
-}
-
-const startCamouflageQuickViewFromNav = () => {
-  document.querySelectorAll('.tmenu_product_quickview').forEach(qview => {
-    qview.addEventListener('click', (event) => {
-      console.log('clided', event.target);
-      const handleItem = event.target.closest('a.tmenu_item_link');
-      if (!handleItem) return;
-      const handle = handleItem.getAttribute('href').split('?')[0].split('/').pop();
-      window.CAMOUFLAGEE.initCamouflageQuickViewUsingProductHandle({
-        productHandle: handle,
-        quick_view_variants_container: '.qview-variants .qview-fields',
-        is_quick_view_cached: false
-      });
-    });
-  })
-}
+  });
+};
 
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
-    // for quick views
-    window.camouflage_global_config.hide_oos_query_selectors = {
-      "selector_type": "select",
-      "input_selector": "select",
-      "field_selector": ".qview-variants .qview-fields select",
-      "mainContainer": "body"
-    }
-    startCamouflageQuickView();
-    startCamouflageQuickViewFromNav()
+    startCamouflageQikify('.qview-button', '.card__inner', 'data-href'); // product cards
+    startCamouflageQikify('.tmenu_product_quickview', 'a.tmenu_item_link', 'href'); // navigation menu
   }, 1000);
 });
-
-
 ```
 
 ### Boost app
@@ -439,8 +394,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
     }
-    // console.log({ mainContainer, quickTriggerElem });
-
     const productHandle = quickTriggerElem.closest('a.boost-sd__product-link')?.href;
     if (!productHandle) return;
 
@@ -461,3 +414,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 ```
 
+Need help? Open the in-app chat or email raj@codecrux.dev.

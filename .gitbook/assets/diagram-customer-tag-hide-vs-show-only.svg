@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs><filter id="sh" x="-3%" y="-3%" width="106%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#202223" flood-opacity="0.10"/></filter></defs>
+  <rect x="20" y="20" width="820" height="380" rx="14" fill="#fff" stroke="#e1e3e5" filter="url(#sh)"/>
+  <text x="48" y="58" font-size="18" font-weight="700" fill="#202223">Customer tags: "Hide for" vs "Show only for"</text>
+  <text x="48" y="80" font-size="13" fill="#6d7175">A global rule on the variant "Bulk pack", with the tag Wholesale. Who can see it?</text>
+
+  <text x="370" y="124" font-size="12" font-weight="700" fill="#6d7175" text-anchor="middle" letter-spacing="0.5">TAGGED WHOLESALE</text>
+  <text x="560" y="124" font-size="12" font-weight="700" fill="#6d7175" text-anchor="middle" letter-spacing="0.5">OTHER CUSTOMERS</text>
+  <text x="740" y="124" font-size="12" font-weight="700" fill="#6d7175" text-anchor="middle" letter-spacing="0.5">LOGGED OUT</text>
+
+  <rect x="48" y="142" width="764" height="104" rx="12" fill="#fafbfb" stroke="#e1e3e5"/>
+  <text x="68" y="178" font-size="14" font-weight="700" fill="#202223">HIDE FOR CUSTOMERS</text>
+  <text x="68" y="196" font-size="14" font-weight="700" fill="#202223">TAGGED</text>
+  <text x="68" y="222" font-size="12" fill="#6d7175">Hide from this group only</text>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="300" y="174" width="140" height="40" rx="20" fill="#fff4f4" stroke="#f1a19a"/><text x="370" y="199" fill="#d72c0d">Hidden</text>
+    <rect x="490" y="174" width="140" height="40" rx="20" fill="#f1f8f5" stroke="#95c9b4"/><text x="560" y="199" fill="#008060">Visible</text>
+    <rect x="670" y="174" width="140" height="40" rx="20" fill="#f1f8f5" stroke="#95c9b4"/><text x="740" y="199" fill="#008060">Visible</text>
+  </g>
+
+  <rect x="48" y="262" width="764" height="104" rx="12" fill="#fafbfb" stroke="#e1e3e5"/>
+  <text x="68" y="298" font-size="14" font-weight="700" fill="#202223">SHOW ONLY FOR</text>
+  <text x="68" y="316" font-size="14" font-weight="700" fill="#202223">CUSTOMERS TAGGED</text>
+  <text x="68" y="342" font-size="12" fill="#6d7175">Exclusive to this group</text>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="300" y="294" width="140" height="40" rx="20" fill="#f1f8f5" stroke="#95c9b4"/><text x="370" y="319" fill="#008060">Visible</text>
+    <rect x="490" y="294" width="140" height="40" rx="20" fill="#fff4f4" stroke="#f1a19a"/><text x="560" y="319" fill="#d72c0d">Hidden</text>
+    <rect x="670" y="294" width="140" height="40" rx="20" fill="#fff4f4" stroke="#f1a19a"/><text x="740" y="319" fill="#d72c0d">Hidden</text>
+  </g>
+</svg>

@@ -1,24 +1,40 @@
 ---
 icon: image-polaroid
+description: >-
+  Hide the product page gallery images and thumbnails of sold-out variants with
+  the window.camouflagePostImageHideFunction hook, with ready-made examples for
+  Vision, Ecomfy, Impulse, Dawn, Symmetry, Avone, ShowTime, Palo Alto and Broadcast.
 ---
 
 # Hide sold out variant images on product page
 
 {% hint style="warning" %}
-**This page is for theme developers / agencies.** It explains how to hide variant-specific images / thumbnails on the product page gallery when those variants are sold out - a per-theme customisation.
-
-Most merchants don't need this. If you'd like our team to set it up for your theme, [open the in-app chat](../troubleshooting.md) - share your store URL and a product link.
+**This page is for theme developers / agencies.** Most merchants never need it - if Camouflage isn't working on your theme, open the in-app chat or email raj@codecrux.dev and our team will set it up for you.
 {% endhint %}
 
 {% hint style="info" %}
-Add `window.camouflagePostImageHideFunction` function to your product template liquid file or `theme.liquid` file. Function `camouflagePostImageHideFunction` receives a param that contains hoosObj, mediaObj and availableVariants.\
-\
-Update `imagesCSSSelectors` object for Camouflage to correctly target the slider images as well as thumbnail images on the product page.
+**For merchants on the Enterprise plan:** turn on **Hide images of sold-out / specifically selected variants from product pages** in Camouflage under **Setup > Advance Setup > Storefront enhancements (Enterprise)**. Your theme may need extra configuration - reach out via in-app chat and our team will set it up.
 {% endhint %}
 
-## Pre-configured function for some of the themes:
+When a variant sells out, its photos usually stay in the product gallery, so shoppers scroll past images of colors they can't buy. This page shows how a developer connects Camouflage to a theme's gallery so those images and their thumbnails are removed.
 
-### Vision theme (Latest method)
+## How the image hide hook works
+
+Define `window.camouflagePostImageHideFunction`. Camouflage calls it with one object containing:
+
+* `hoosObj` - Camouflage's data for the current product (`hoosObj.product` is the product JSON).
+* `mediaObj` - an object keyed by media ID. `mediaObj[mediaId].soldout` is `true` when none of the variants that image belongs to is available. Images not attached to any variant follow the image before them.
+* `availableVariants` - the variants that stay visible.
+
+Your function finds the gallery slides and thumbnails for each sold-out media ID and removes or hides them. In the Vision example, update the `imagesCSSSelectors` object so it targets your theme's slider images and thumbnail images.
+
+## Where to add the code
+
+Send the code to our team via in-app chat or raj@codecrux.dev and we'll add it to your store. Remove the function to stop hiding images.
+
+## Ready-made functions by theme
+
+### Vision
 
 ```js
 // Vision (2.8.1) theme
@@ -52,7 +68,6 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
   const mediaContainer = document.querySelector(imagesCSSSelectors.imagesContainerSelector);
   if (!mediaContainer) return;
-
 
   // set the data-slide-index correctly
   let mainImages = [...mediaContainer.querySelectorAll(`${imagesCSSSelectors.mainImages.cssSelector}[${imagesCSSSelectors.mainImages.mediaIDAttribute}]`)];
@@ -95,9 +110,7 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 };
 ```
 
-
-
-### For Ecomfy
+### Ecomfy
 
 ```javascript
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
@@ -138,9 +151,6 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
 ```javascript
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  if (hoosObj.params.hide_oos_m_settings.hsoi !== 'd') {
-    return;
-  }
   const mediaContainer = document.querySelector('.product__photos--beside');
   if (!mediaContainer) return;
 
@@ -157,28 +167,22 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
     thumbnailImages[i].setAttribute('data-media-id', hoosObj.product.media[i].id);
   }
 
-  // console.log("camouflagePostImageHideFunction:1", mainImages, thumbnailImages);
-
   // remove images
   for (let mediaId in mediaObj) {
     if (mediaObj[mediaId].soldout) {
       const imageItem = mediaContainer.querySelector(`${mainImagesSelector}[data-media-id$="${mediaId}"]`);
       if (imageItem) {
-        // console.log('removed main', imageItem);
         imageItem.remove();
       }
 
       const thumbnailItem = mediaContainer.querySelector(`${thumbnailImagesSelector}[data-media-id$="${mediaId}"]`);
       if (thumbnailItem) {
-        // console.log('removed thumb', thumbnailItem);
         thumbnailItem.remove();
       }
     }
   }
 }
 ```
-
-
 
 ### Dawn
 
@@ -205,29 +209,21 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 }
 ```
 
-
-
 ### Symmetry
 
 ```javascript
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  if (camouflage_global_config.hide_oos_m_settings.hsoi !== 'd') {
-    return;
-  }
   const mediaContainer = document.querySelector('.product-detail') || document.body;
-  console.log({ mediaObj });
   let firstThumbnail = null;
   for (let mediaId in mediaObj) {
     if (mediaObj[mediaId].soldout) {
       const imageItem = mediaContainer.querySelector(`.product-slideshow .slide[data-media-id="${mediaId}"]`);
       if (imageItem) {
-        console.log('removing image', imageItem);
         imageItem.remove();
       }
 
       const thumbnailItem = mediaContainer.querySelector(`.gallery .thumbnails a.thumbnail[data-media-id="${mediaId}"]`);
       if (thumbnailItem) {
-        console.log('removing thumbnail', thumbnailItem);
         thumbnailItem.remove();
       }
     } else if (!firstThumbnail) {
@@ -237,7 +233,6 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
   if (firstThumbnail) {
     document.addEventListener('DOMContentLoaded', () => {
-      // console.log({firstThumbnail})
       setTimeout(() => {
         firstThumbnail.click();
       }, 1000);
@@ -246,15 +241,10 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 }
 ```
 
-
-
 ### Avone
 
 ```javascript
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  // if (!window.location.href.includes('shopifypreview.com')) {
-  //   return;    
-  // }
   const mediaContainer = document.querySelector('.product-single__photos') || document.body;
   for (let mediaId in mediaObj) {
     if (mediaObj[mediaId].soldout) {
@@ -272,56 +262,11 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 }
 ```
 
-
-
-### Ecomify
-
-```javascript
-window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  console.log('Shopify.theme.id', Shopify?.theme?.id);
-  if (window.Shopify?.theme?.id != 135774830732) return;
-  const mediaContainer = document.querySelector('.product-gallery');
-  if (!mediaContainer) return;
-
-  const mainImages = mediaContainer.querySelectorAll('.main-splide .splide__track .splide__list .splide__slide');
-  const thumbnailImages = mediaContainer.querySelectorAll('.thumbs-splide .splide__track .splide__list .splide__slide');
-  if (mainImages.length !== hoosObj.product.media.length) return;
-
-  for (let i = 0; i < hoosObj.product.media.length; i++) {
-    mainImages[i].setAttribute('data-media-id', hoosObj.product.media[i].id);
-    thumbnailImages[i].setAttribute('data-media-id', hoosObj.product.media[i].id);
-  }
-
-  for (let mediaId in mediaObj) {
-    if (mediaObj[mediaId].soldout) {
-      const imageItem = mediaContainer.querySelector(`.main-splide .splide__track .splide__list .splide__slide[data-media-id$="${mediaId}"]`);
-      if (imageItem) {
-        imageItem.remove();
-        console.debug('remove', imageItem);
-      }
-
-      const thumbnailItem = mediaContainer.querySelector(`.thumbs-splide .splide__track .splide__list .splide__slide[data-media-id$="${mediaId}"]`);
-      if (thumbnailItem) {
-        thumbnailItem.remove();
-        console.debug('thumbnail remove', thumbnailItem);
-      }
-    }
-  }
-}
-```
-
 ### ShowTime
 
 ```javascript
 // Image hide on both PDP and quick views
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  // console.log('camouflagePostImageHideFunction:start', mediaObj);
-  if (window.camouflage_global_config?.hide_oos_m_settings?.hsoi === 'd' || window.location.href.includes('shopifypreview.com')) {
-    //
-  } else {
-    return;
-  }
-
   let mainContainer = document.body;
   if (hoosObj.params.source === 'quick_view') {
     mainContainer = document.querySelector('.\\#product-quick-view') || mainContainer;
@@ -349,7 +294,6 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
           // thumbnailItem.remove();
           thumbnailItem.style.marginTop = `-${marginToAdd}px`;
           marginToAdd = 0;
-          // console.log('------added margingtop---------- ')
         }
       }
     }
@@ -358,16 +302,17 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
   setTimeout(() => {
     mediaContainer.querySelectorAll(`slideshow-thumbnails div[data-media-id]`).forEach(thumbnailItem => {
       const hoosObj2 = window.CAMOUFLAGEE.items.find(item => item.product?.id === hoosObj.product.id);
-      syncMediaWithVariants(thumbnailItem, hoosObj2 || hoosObj);
+      // syncMediaWithVariants is the ShowTime theme's own function
+      if (typeof syncMediaWithVariants === 'function') {
+        syncMediaWithVariants(thumbnailItem, hoosObj2 || hoosObj);
+      }
     });    
   }, 1000);
-  // console.log({marginToAdd});
 }
 
 document.addEventListener('hoos:executed', (event) => {
 	const hoosObj = event.detail;
   const params = hoosObj.params;
-  // console.log('params', params)
   if (params.source === 'quick_view') {
     const productFromQuickView = document.getElementById('quick-view-product-json');
     if (productFromQuickView) {
@@ -406,13 +351,11 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
       const imageItem = mediaContainer.querySelector(`li.product__media-item[data-media-id$="${mediaId}"],div[data-media-id$="${mediaId}"]`);
       if (imageItem) {
         imageItem.remove();
-        // console.log('image removed', imageItem);
       }
 
       const thumbnailItem = mediaContainer.querySelector(`li.thumbnail-list__item[data-target$="${mediaId}"],div.product-single__thumbnail[data-id$="${mediaId}"]`);
       if (thumbnailItem) {
         thumbnailItem.remove();
-        // console.log('thumbnail removed', thumbnailItem);
       }
     }
   }
@@ -423,8 +366,6 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
 ```javascript
 window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants }) => {
-  if (window.camouflage_global_config?.hide_oos_m_settings?.hsoi !== 'd') return;
-  // console.log('camouflagePostImageHideFunction', mediaObj)
   const mediaContainer = document.querySelector('product-images') || document.body;
   for (let mediaId in mediaObj) {
     if (mediaObj[mediaId].soldout) {
@@ -448,15 +389,17 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 }
 ```
 
+## Legacy: thumbnail configuration (v1)
 
+{% hint style="warning" %}
+**Deprecated.** This older configuration only hides thumbnails and is kept for stores that already use it. Use `camouflagePostImageHideFunction` above for new setups.
+{% endhint %}
 
-
-
-## Configuration for themes (v1) - Depricated
+The values below go in `window.hide_oos_image_hide`.
 
 ### ShowTime theme
 
-```jsx
+```json
 {
   "is_enabled": "yes",
   "thumbnail_wrapper": ".owl-stage-outer",
@@ -471,7 +414,7 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
 ### Palo Alto
 
-```jsx
+```json
 {
   "is_enabled": "yes",
   "thumbnail_wrapper": ".product-single__media-slider",
@@ -486,7 +429,7 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
 
 ### Pipeline
 
-```jsx
+```json
 {
   "is_enabled": "yes",
   "thumbnail_wrapper": ".media__thumb__holder .media__thumb__wrapper",
@@ -498,3 +441,5 @@ window.camouflagePostImageHideFunction = ({ hoosObj, mediaObj, availableVariants
   "thumbnail_target_parent": false
 }
 ```
+
+Need help? Open the in-app chat or email raj@codecrux.dev.

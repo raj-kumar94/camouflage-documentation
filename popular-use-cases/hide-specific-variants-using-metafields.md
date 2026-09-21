@@ -1,67 +1,71 @@
+---
+description: >-
+  Hide variants on your storefront by setting a true/false variant metafield in
+  Shopify, instead of picking them in the Camouflage app. Best for large
+  catalogues where you already bulk-edit variant data with a spreadsheet or
+  import app.
+---
+
 # Hide specific variants using metafields
 
-You can set a metafield on variants for Camouflage to hide them on your website. If you have hundreds of products where specific variants/SKUs need to be hidden, using metafields would be perfect.
+If you manage product data in bulk (spreadsheets, import apps, a PIM or the Shopify API), you can hide variants by setting a variant metafield instead of clicking through the Camouflage app. Set the metafield to **True** on a variant and Camouflage hides that variant on your storefront.
 
+Real-world scenarios:
 
+* **Hundreds of discontinued SKUs.** Your supplier sends a spreadsheet of retired SKUs every month. Import it with the metafield column set to True.
+* **Your own system decides.** An ERP or PIM already marks variants as "not for web". Sync that flag into the metafield.
 
-### Before you select and hide any variants
+## Before you start
 
-1. Make sure the theme setup is done correctly. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md)
-2. Go to the Camouflage app -> `Hide specific variants` page -> `Select variants individually` tab
-3. If you want to hide only the specifically selected variants, tick the checkbox `Hide only specifically selected variants` at the top of the page.
+1. Make sure the theme setup is done. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md).
+2. You need permission to edit metafield definitions in Shopify admin (Settings).
 
+## Create the "Always hide" variant metafield definition
 
+You only do this once.
 
-### Create a metafield definition on variant
+1. In Shopify admin go to **Settings > Metafields and metaobjects > Variants** and click **Add definition**.
+2. Fill in:
+   * **Name:** Always hide
+   * **Namespace and key:** `camouflage_custom.always_hide` (type it exactly like this)
+   * **Description:** Camouflage always hide variant
+   * **Type:** True or false
+   * **Storefront API access:** turned on
+3. Click **Save**.
 
-1. Go to Shopify admin -> Settings -> Metafields -> Variants -> Click **"Add definition"** button
-2.  Set the following:\
-    Name: Always hide\
-    Namespace and key: camouflage\_custom.always\_hide\
-    Description: Camouflage always hide variant\
-    Type: Boolean\
-    Storefront API access: Yes/Enable<br>
+<figure><img src="../.gitbook/assets/image (8).png" alt="Shopify's Add variant metafield definition page filled in with Name Always hide, Namespace and key camouflage_custom.always_hide, Description Camouflage always hide variant, type True or false, and Storefront API access switched on. Arrows point to the namespace and key, the type, the Storefront API access toggle and the Save button."><figcaption>The namespace and key must be exactly camouflage_custom.always_hide, the type True or false, with Storefront API access on.</figcaption></figure>
 
-    <figure><img src="../.gitbook/assets/image (8).png" alt=""><figcaption></figcaption></figure>
+## Hide a variant with the metafield
 
+1. Open a product in Shopify admin and click the variant you want to hide.
 
-3. Click "Save" button to save the metafield
+   <figure><img src="../.gitbook/assets/image (10).png" alt="The variants list on a Shopify product page showing three ski wax variants with prices and stock. An arrow points to a variant name with the note Click on a variant to go to the variant view."><figcaption>Click a variant name to open its variant page.</figcaption></figure>
+2. Scroll to the **Metafields** section, set **Always hide** to **True** and click **Save**.
 
+   <figure><img src="../.gitbook/assets/image (9).png" alt="The Metafields card on a Shopify variant page with the Always hide field set to True and the Save button below."><figcaption>Set Always hide to True and save.</figcaption></figure>
+3. Visit the product on your storefront. The variant disappears within 2-5 minutes (Shopify caching).
 
+To show the variant again, set the metafield to **False** (or clear it) and save.
 
-### Let's hide specific variants using metafields
+## Set the metafield on many variants at once
 
-Go to any variant view on your Shopify admin
+Setting it variant by variant takes a while. For bulk changes use any tool that can write variant metafields, with namespace `camouflage_custom`, key `always_hide`, value `true`:
 
-<figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
+* **Shopify's bulk editor** - select products, click **Bulk edit**, and add the Always hide variant metafield column.
+* **Import apps such as Matrixify** - import a spreadsheet with one row per variant and the metafield column filled in.
+* **The Shopify Admin API** - for teams syncing from their own systems.
 
+## What to expect
 
+* **Storefront hiding.** The metafield hides the variant on your storefront, the same way **Always hide** does in the app.
+* **You can see it in Camouflage.** In the Camouflage variant editor (**Hide specific variants > Select variants individually > Manage variants**), variants hidden this way show a **Your metafield** badge. Camouflage did not set this value, so change it wherever you manage the metafield.
+* **Sales channels.** If you also want these variants unpublished from your sales channels (search, collections, other channels), open the in-app chat and our team will set it up.
 
-Scroll to the bottom of the metafields section. You should see the "Always hide" metafield we just created. Set it to True and click Save. After this you can visit your website to see the results.
+## Related
 
-<figure><img src="../.gitbook/assets/image (9).png" alt=""><figcaption></figcaption></figure>
+* Hide variants without leaving the Camouflage app: [Hide specific variants regardless of inventory quantity](hide-specific-variants-regardless-of-inventory-quantity.md).
+* One rule for many products by option, title or SKU: [Hide variants in bulk regardless of inventory quantity](hide-variants-in-bulk-regardless-of-inventory-quantity.md).
 
+## Still stuck?
 
-
-### Third party apps to manage metafield in bulk
-
-Manually setting each variant's metafield in Shopify admin can be a lot of work. You can instead use a third-party app or Shopify's Bulk Editor / API to manage metafields for many variants at once. Remember the metafield namespace + key:
-
-* **Namespace**: `camouflage_custom`
-* **Key**: `always_hide`
-* **Type**: Boolean (set to `True` to hide the variant)
-
-Popular bulk-editing apps that work with this:
-
-* **Matrixify (Excelify)** - import a CSV with one row per variant and the metafield column filled in
-* **Bulk Editor in Shopify admin** - Products → select variants → "Edit products" → add the metafield column
-* **Shopify's Admin API** - for engineering teams managing variant data programmatically
-
-***
-
-### Related
-
-* Want to hide variants without leaving the Camouflage app? See [Hide specific variants regardless of inventory quantity](hide-specific-variants-regardless-of-inventory-quantity.md).
-* Need a single rule that applies to many products at once? See [Hide variants in bulk regardless of inventory quantity](hide-variants-in-bulk-regardless-of-inventory-quantity.md).
-
-**Need help?** Hit a snag? Read [Troubleshooting](../troubleshooting.md) or open the in-app chat from your Camouflage dashboard.
+If a variant with the metafield set to True is still visible, double-check the namespace and key spelling and that Storefront API access is on, then see [Troubleshooting](../troubleshooting.md). Still stuck? Open the in-app chat from your Camouflage dashboard or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will help.

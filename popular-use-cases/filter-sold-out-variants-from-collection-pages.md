@@ -1,39 +1,54 @@
-# Filter sold out variants from Collection pages
+---
+description: >-
+  Remove fully sold-out products from your collection pages by switching on
+  Hide sold-out products from collection pages in Camouflage, which applies
+  Shopify's in-stock availability filter to every collection link. Requires the
+  Availability filter from Shopify's Search & Discovery app.
+---
 
-## What this does
+# 🧹 Filter sold-out products from collection pages
 
-When this feature is on, every link to a collection page in your store gets an "in stock only" filter automatically applied. So when a shopper clicks **Collections → Shoes**, they only see products with at least one variant in stock - no sold-out products in the grid at all.
+When this is on, every link to a collection page in your store opens with Shopify's "in stock" availability filter already applied. When a shopper clicks **Collections > Shoes**, they only see products with at least one variant in stock, with no fully sold-out products in the grid.
 
-This is different from hiding **swatches** on the collection page (which shows the product but greys out unavailable colours). Use this feature when you want to remove entire sold-out **products** from view.
+Real-world scenarios:
 
-## Before you enable it
+* **End of season.** Last season's boots are sold out in every size; they drop out of the "Boots" collection instead of filling the first row.
+* **Limited drops.** Sold-out drop items stop cluttering your "New in" collection.
 
-You must first enable the **Availability** filter in Shopify's free **Search & Discovery** app. Without it, the filter has nothing to apply.
+This removes whole sold-out **products**. To keep products but hide their sold-out **colors**, see [Hide sold-out color swatches from collection pages](hide-sold-out-color-swatches-from-collection-pages.md).
 
-{% hint style="info" %}
-If you don't already have the Availability filter set up, this short video walks through enabling it in Search & Discovery:
-{% endhint %}
+## Before you start: add the Availability filter
+
+Camouflage uses Shopify's own availability filter, so it must exist in your store first.
+
+1. Install Shopify's free **Search & Discovery** app if you don't have it.
+2. In Search & Discovery, open **Filters** and add the **Availability** filter, then save.
+
+This short video shows how:
 
 {% embed url="https://camouflage-hoos.s3.ap-south-1.amazonaws.com/add+availability+filter.mp4" %}
 
-## Enable it in Camouflage
+Without the Availability filter, the setting has nothing to apply and collections won't change.
 
-1. Open the Camouflage app from your Shopify admin.
-2. Go to the **Setup** page.
-3. Switch to the **Advance Setup** tab.
-4. Tick the **"Filter sold out variants from Collection pages"** checkbox.
-5. Click **Save**.
+## Turn on the filter in Camouflage
 
-<figure><img src="../.gitbook/assets/image (34).png" alt=""><figcaption></figcaption></figure>
+1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Setup**.
+2. Open the **3. Advance Setup** tab.
+3. In **Where Camouflage runs**, switch on **Hide sold-out products from collection pages**.
+4. Click **Save** in Shopify's save bar.
 
-## Verify it's working
+<figure><img src="../.gitbook/assets/image (34).png" alt="A ticked checkbox for filtering sold-out variants from collection page results, with a note that it applies the availability filter to collection links and that the Availability filter must first be added in Shopify's Search & Discovery app."><figcaption>An earlier version of this setting. In the current app it is the "Hide sold-out products from collection pages" switch.</figcaption></figure>
 
-Open your storefront in a regular browser tab and click any link that leads to a collection page (the main nav, "Shop all", category pages, etc.). The URL should now end with `?filter.v.availability=1` and sold-out products should be absent from the grid.
+## Check that it works
+
+1. Open your storefront in a regular browser window.
+2. Click any link to a collection page (main menu, "Shop all", a category).
+3. The page address should now end with `?filter.v.availability=1`, and fully sold-out products should be gone from the grid.
 
 {% hint style="warning" %}
-The first navigation might still show cached results - do a hard refresh (`Cmd/Ctrl + Shift + R`) to see the change.
+The first visit may still show cached results. Do a hard refresh (`Cmd/Ctrl + Shift + R`), and allow 2-5 minutes for Shopify caching.
 {% endhint %}
 
-## Want sold-out **swatches** hidden instead?
+## Still stuck?
 
-If you want to keep showing sold-out **products** but hide unavailable **colours / sizes** on each card, that's a different feature - see [Hide sold out color swatches from Collection pages](hide-sold-out-color-swatches-from-collection-pages.md).
+Open the in-app chat from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will set it up for you.

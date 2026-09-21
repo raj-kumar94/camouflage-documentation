@@ -9,7 +9,7 @@ description: >-
 
 Most issues fall into one of the buckets below. Click the one that matches what you're seeing.
 
-If none of these fix it, open the in-app chat from the Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) with:
+If none of these fix it, open the in-app chat in Camouflage, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) with:
 * your store URL
 * a link to one example product where you see the issue
 * a short description of what you expected vs. what's happening
@@ -89,7 +89,7 @@ Some apps replace the standard variant picker with their own (swatch apps, custo
 1. Open the Camouflage app → **Setup**.
 2. Look for the **"Third party app integrations"** dropdown.
 3. If the new app is listed, select it and **Save**.
-4. If it's not listed, [open the in-app chat](mailto:raj@codecrux.dev) - we add new integrations regularly.
+4. If it's not listed, open the in-app chat or email [raj@codecrux.dev](mailto:raj@codecrux.dev) - we add new integrations regularly.
 
 For the full integrations list, see [Third party apps integration](configurations/third-party-apps-integration.md).
 
@@ -123,7 +123,7 @@ Fix: go to **Themes → Customise (live theme) → App embeds → Camouflage sol
 
 Single-option products work on every plan. Multi-option products need a plan upgrade - Camouflage offers a 14-day free trial first.
 
-Open the Camouflage app and check the banner on the dashboard. Or see your plan options in the in-app **Pricing** page.
+The Free plan hides variants on products with one option. Run **Verify Installation** (Setup > 2. Enable Camouflage) - it tells you if a plan upgrade is required - or compare plans on the **Upgrade** page in Camouflage.
 
 </details>
 
@@ -143,7 +143,7 @@ Some agencies build product pages on a fully custom template (`product.custom-pd
 
 <summary>Check what action you picked on the Setup page</summary>
 
-If your sold-out action is **None** (the default), Camouflage **deliberately** keeps sold-out variants visible. Set the action to **Hide** / **Strike-through** / **Strike-through-disabled** on the Setup page and Save.
+Open **Setup > 1. Setup > When a Variant Sells Out**. If it is **None**, Camouflage **deliberately** keeps sold-out variants visible. **Strike-through** keeps them visible with a line through them, and **Unpublish** removes them through your sales channels rather than the theme. Pick the action you want and Save.
 
 See [Step 1: Setup basic configuration](camouflage-setup-guide/basic-configuration.md).
 
@@ -163,7 +163,7 @@ If you want to hide a specific variant **regardless of inventory**, use [Hide sp
 
 <summary>The product is multi-option and you're on the free plan</summary>
 
-Multi-option (2+ axes) variant hiding requires the upgraded plan. There's a 14-day free trial - open the in-app **Pricing** page.
+Multi-option (2+ axes) variant hiding requires the upgraded plan. There's a 14-day free trial - open the **Upgrade** page in Camouflage.
 
 </details>
 
@@ -175,7 +175,7 @@ Multi-option (2+ axes) variant hiding requires the upgraded plan. There's a 14-d
 
 <summary>Collection-page swatches need their own setup</summary>
 
-The product-page picker and the collection-page swatches are different things. To hide sold-out swatches on the collection grid, see [Hide sold out color swatches from Collection pages](popular-use-cases/hide-sold-out-color-swatches-from-collection-pages.md).
+The product-page picker and the collection-page swatches are different things. Hiding sold-out swatches on collection cards is an Enterprise feature (Setup > Advance Setup > **Storefront enhancements**) that our team configures for your theme. See [Hide sold out color swatches from Collection pages](popular-use-cases/hide-sold-out-color-swatches-from-collection-pages.md).
 
 If you'd like our team to do this setup for you, open the in-app chat and share your collection URL - it usually takes us less than a day.
 
@@ -227,7 +227,7 @@ Open the in-app chat and share a product URL - we'll add the right configuration
 
 Safari doesn't let Shopify themes style individual `<option>` tags inside dropdowns. Camouflage works around this for many themes, but a few cases need a tweak.
 
-Workaround: switch the sold-out action from **Strike-through** to either **Hide** or **Strike-through-disabled** - both work in Safari.
+Workaround: switch the sold-out action from **Strike-through** to **Hide** or (for dropdowns) **Disable** - both work in Safari.
 
 If you specifically need strike-through to work in dropdowns on Safari, open the in-app chat.
 
@@ -261,7 +261,10 @@ Your previous settings (theme name, action, exception tags, "always hide" varian
 
 Camouflage hides variants on your storefront pages. A shopper who added the variant to their cart **before** you hid it, followed a direct product/cart link, or bought through another channel (Google, Facebook, a buy button…) bypasses the storefront picker entirely.
 
-Fix: enable **checkout validation** so Camouflage re-checks the cart at checkout and blocks hidden variants there too.
+Fixes:
+
+* Enable **checkout validation** so Camouflage re-checks the cart at checkout and shows an error for hidden variants.
+* Turn on **Publishing** so hidden variants are unpublished from your sales channels (Google, Shop app, other channels) too. See [Remove hidden variants from search & collections](popular-use-cases/remove-hidden-variants-from-search-and-collections.md).
 
 Setup guide: [Block hidden variants at checkout](popular-use-cases/block-hidden-variants-at-checkout.md).
 
@@ -271,12 +274,42 @@ Setup guide: [Block hidden variants at checkout](popular-use-cases/block-hidden-
 
 <summary>Checkout validation is on, but the purchase still went through</summary>
 
-Check two things on the [Hide specific variants](https://camouflage.codecrux.dev/hide-specific-variants) page in the Camouflage app:
+Check these on the **Hide specific variants** page in Camouflage:
 
 1. The **right validation** is enabled - *Checkout Validation* covers individually hidden variants and country rules; *Global variants validation* covers bulk rules (by title / SKU / option value). Click **Verify Activation** to confirm the badge shows **Enabled**.
 2. The rule that should hide the variant is actually **active** - if the variant was un-hidden (or the rule edited) shortly before the purchase, the change applies within a few minutes.
+3. The rule is one checkout can check. **Variant quantity rules** and **market / B2B catalog rules** are not checked at checkout.
 
 If both look right and it still happened, open the in-app chat with the order number and product link - we'll investigate.
+
+</details>
+
+***
+
+## "Publishing: a variant is still unpublished, or still published"
+
+<details>
+
+<summary>I removed a rule, but the variant is still unpublished</summary>
+
+1. Open **Publishing > Operations > Why is this variant hidden?** and search for the variant. It tells you which rule is hiding it and **what brings it back**.
+2. Click **Sync now** on the Publishing page. Without it, the change is picked up by the next scheduled re-check (every 24 hours by default).
+3. Camouflage only republishes variants **it** unpublished. If the variant was unpublished by hand or by another app, publish it again in Shopify admin.
+4. Check **Publishing is not paused** (Publishing > Settings > Channels & sync).
+
+</details>
+
+<details>
+
+<summary>A rule should hide the variant, but it's still published</summary>
+
+1. **You took it back.** If you (or another app) published a variant Camouflage had unpublished, Camouflage leaves it alone. The Publishing Overview shows "You took back control of N variants" - click **Review and reset** to hand them back.
+2. **The rule doesn't unpublish.** Check Publishing > Settings > **Which rules also unpublish** (hand picks, hide rules, scheduled hides) and **Variants that are out of stock**. Country and customer-tag rules never unpublish; variant quantity rules only hide on the storefront.
+3. **"Keep continue-selling variants"** is on and the variant is set to continue selling when out of stock.
+4. **The channel isn't managed.** Publishing > Settings > Sales channels. The Free plan manages the Online Store channel only.
+5. **Always show** is set on the variant - it overrides every hide rule.
+6. **Plan limit.** Over your plan's product limit, Publishing is paused until you upgrade.
+7. **Timing.** Paid plans react to stock changes within moments; the Free plan re-checks every 24 hours. Click **Sync now** to apply immediately.
 
 </details>
 
@@ -285,7 +318,7 @@ If both look right and it still happened, open the in-app chat with the order nu
 ## Still stuck?
 
 * Read [FAQs](faqs.md) - most common questions are answered there.
-* Open the **in-app chat** from the Camouflage dashboard. Include your product URL.
+* Open the **in-app chat** in Camouflage. Include your product URL.
 * Email [raj@codecrux.dev](mailto:raj@codecrux.dev).
 
 We respond fast and we're happy to look at your specific theme.

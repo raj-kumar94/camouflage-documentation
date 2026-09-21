@@ -1,49 +1,60 @@
+---
+description: >-
+  Step 2 of setting up Camouflage: turn on the "Camouflage sold variants" app
+  embed in your theme with one click (or manually in the theme editor), then
+  run Verify Installation to confirm it works.
+---
+
 # 2️ Step 2: Activate Camouflage in the theme
 
-After you've finished [Step 1](basic-configuration.md), you need to switch Camouflage **on** inside your theme. Without this step Camouflage is installed but not running on your storefront.
+After you've finished [Step 1](basic-configuration.md), switch Camouflage **on** inside your theme. Without this step Camouflage is installed but not running on your storefront.
 
 {% hint style="info" %}
 Want to test Camouflage on a copy of your theme first, without touching the live store? Use a draft theme - see [Testing in a draft theme](testing-in-a-draft-theme.md).
 {% endhint %}
 
-## The fast way (one click)
+## Turn on Camouflage with one click
 
-1. Open the Camouflage app from your Shopify admin.
-2. On the Setup page, click the **"Enable Camouflage"** button.
-3. Shopify will open the **Theme customiser** with the Camouflage app embed already selected.
-4. Click the **"Save"** button at the top right corner of the customiser.
+1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Setup > 2. Enable Camouflage**.
+2. Under **Activate Camouflage in Theme Customizer**, use **Select theme to activate** to choose your theme. Your live theme is the usual choice. If you pick a theme that isn't live, you'll see a warning.
+3. Click **Enable Camouflage**. Shopify opens the theme editor with the Camouflage app embed already switched on.
+4. Click **Save** at the top right of the theme editor.
+5. Back in Camouflage, the status badge changes to **Active** and you'll see **Camouflage is now active**.
 
-<figure><img src="../.gitbook/assets/image (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (3).png" alt="The 2. Enable Camouflage tab of the Setup page, with a theme dropdown set to Dawn, an Enable Camouflage button, and a red warning that the selected theme is not a live theme."><figcaption>Choose a theme and click Enable Camouflage. Your screen may look slightly different.</figcaption></figure>
 
-That's it. Refresh any product page in your store - sold-out / unavailable variants should now behave the way you configured on the Setup page (hidden, strike-through, or disabled).
+Once it's active, the button changes to **Re-open theme editor** in case you need to go back.
 
-## The manual way (any theme)
+## Turn on Camouflage manually in the theme editor
 
-If the "Enable Camouflage" button doesn't open the customiser, or you want to enable Camouflage on a different theme, you can do it manually:
+If the **Enable Camouflage** button doesn't open the theme editor, or you prefer to do it yourself:
 
-1. Go to Shopify admin → **Online Store → Themes**.
-2. On the theme you want to enable, click **Customise**.
-3. In the customiser's left sidebar, click the **App embeds** icon (looks like a puzzle piece).
-4. Find **"Camouflage sold variants"** in the list and toggle it **on**.
+1. In Shopify admin, go to **Online Store > Themes**.
+2. On the theme you want, click **Customize**.
+3. In the theme editor's left sidebar, click the **App embeds** icon.
+4. Find **Camouflage sold variants** and switch it **on**.
 5. Click **Save** at the top right.
 
 The short video below walks through exactly that:
 
 {% embed url="https://camouflage-hoos.s3.ap-south-1.amazonaws.com/enable+camouflage+in+app+embeds.mp4" %}
+Switching on the Camouflage sold variants app embed in the theme editor
+{% endembed %}
 
-## Verify it's running
+## Check that Camouflage is running
 
-After saving, open any product in your store (in a regular browser tab, not the customiser) and check:
+Click **Verify Installation** on the **2. Enable Camouflage** tab. Camouflage checks that the app embed is on, that it loads on your storefront, and that your settings are complete, and tells you how to fix anything that fails. See [Verify your installation](verify-installation.md).
 
-* Sold-out colour / size options behave the way you chose on the Setup page.
-* The "Add to cart" button updates correctly when you switch variants.
-* No console error messages appear in the page.
+You can also check by hand: open a product with a sold-out variant in a normal browser tab (not the theme editor) and confirm the sold-out option behaves the way you chose in Step 1.
 
 {% hint style="warning" %}
-Still seeing the sold-out variants? Try a **hard refresh** first (`Cmd/Ctrl + Shift + R`) - your browser may be caching the old page. If that doesn't help, see [Troubleshooting](../troubleshooting.md).
+Still seeing sold-out variants? Storefront changes can take about 2-5 minutes to appear. Try a **hard refresh** (`Cmd/Ctrl + Shift + R`). If that doesn't help, see [Troubleshooting](../troubleshooting.md).
 {% endhint %}
 
-## Next step
+## Next step: Advanced setup
 
-* Want to fine-tune behaviour like inventory thresholds, exception tags, or hiding variants with no image? Continue to [Advanced Setup (optional)](advanced-setup-optional.md).
-* If something's not behaving correctly, head over to [Troubleshooting](../troubleshooting.md) or open the in-app chat from the Camouflage dashboard - we're happy to help.
+Click **Next Step: Advance Setup** to fine-tune what gets hidden (low stock, $0 price, no image), where Camouflage runs, and which products it applies to. See [Advanced Setup (optional)](advanced-setup-optional.md).
+
+## Need help activating Camouflage?
+
+Open the in-app chat from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will set it up for you.

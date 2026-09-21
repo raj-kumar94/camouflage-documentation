@@ -25,10 +25,11 @@ Shipping profiles tell Shopify "this product can only be fulfilled from this loc
 4. Under **Shipping origins**, pick the location.
 5. Under **Shipping zones**, add the countries this location ships to.
 6. Click **Save**.
+7. Back on **Shipping and delivery**, click **fulfillable inventory**, choose **Sell only within configured shipping zones**, and click **Save**.
 
-<figure><img src="../.gitbook/assets/image (30).png" alt=""><figcaption><p>Create a shipping profile in Shopify admin</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (30).png" alt="Shopify Settings, Shipping and delivery: three shipping profiles, each with its own fulfillment location (Shop location in India, a custom location in Canada, an Austria location) and its own shipping zones and rates"><figcaption><p>Each location gets its own shipping profile with its own shipping zones</p></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (31).png" alt=""><figcaption><p>Add products and pick the origin location + shipping zones</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (31).png" alt="Shopify Shipping and delivery settings with the Fulfillable inventory dialog open and the option Sell only within configured shipping zones selected"><figcaption><p>Under Manage fulfillable inventory, choose "Sell only within configured shipping zones" and save</p></figcaption></figure>
 
 Repeat for each location that has its own product mix.
 
@@ -40,7 +41,7 @@ For products that are stocked at more than one location, make sure the per-locat
 2. Scroll to the **Inventory** section.
 3. For each location, set the available quantity.
 
-<figure><img src="../.gitbook/assets/image (32).png" alt=""><figcaption><p>Per-location inventory on a product</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (32).png" alt="Inventory quantity table on a Shopify product showing available stock per location: 1 at Austria location, 1 at My Custom Location, 0 at Shop location"><figcaption><p>Per-location inventory on a product</p></figcaption></figure>
 
 ## Step 3: Verify in Camouflage
 

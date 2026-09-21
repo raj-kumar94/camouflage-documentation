@@ -1,34 +1,93 @@
+---
+description: >-
+  Step 1 of setting up Camouflage: select your theme, choose what happens when
+  a variant sells out (including Unpublish), decide how to handle unavailable
+  variants, pick any third-party variant picker app, and save.
+---
+
 # 1️ Step 1: Setup basic configuration
 
-#### Camouflage: Hide sold variants
+This first step tells Camouflage which theme you use and what should happen to sold-out and unavailable variants. It takes about two minutes and needs no code. You'll find it in the Camouflage app under **Setup > 1. Setup**.
 
-This is the easiest way to hide/disable/strike-through variants (sold out or unavailable or any variant). All you need to do is follow a few simple steps:
+## Before you start
 
-1. [Install the app](https://apps.shopify.com/camouflage?utm_source=codecruxblogs)
-2.  In the app dashboard, select/search your theme name \[Important]. If your theme is not listed, you can simply type your theme name.<br>
+1. [Install Camouflage](https://apps.shopify.com/camouflage?utm_source=codecruxblogs) from the Shopify App Store.
+2. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Setup**.
 
-    <figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
-3. Select the variant picker you use in your product pages (Dropdowns or Buttons/Swatches). This step helps Camouflage target variants on your product pages. If you're not sure about the variant picker, select "Detect Automatically".
-   1.  Example of dropdown variant picker<br>
+## Select your theme
 
-       <figure><img src="../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
-   2.  Example of buttons/swatches<br>
+Under **Select Your Theme** (required), search for your theme's name and pick it from the list. Camouflage shows **Detected: Your live theme is ...** to help you pick the right one.
 
-       <figure><img src="../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
-4. Set the action on. "Sold out variants"
-   1. Set to "Hide" if you want to hide sold out variants
-   2. Set to strike-through if you want to put a strike-through line on sold out items
-   3. Set to to "strike-through + disabled" if you want to put a strike-through line on sold out items as well as make them non-clickable.
-   4. Set to "None" if you don't want Camouflage to do anything to the sold out variants.
-5. Set the action on "Unavailable variants"
-   1.  **Info on what are unavailable variants:**  When a variant exists in the Shopify admin but there is no inventory to sell, the variant is called **"Sold out"**. However, if the variant doesn't exist in the Shopify admin, it is called **"Unavailable variant"**. It happens only when the product has 2 or more options. Eg: **Size** and **Color** options.<br>
+If your theme is not listed, just type your theme name and press Enter.
 
-       **Example:** If you have a Red/XL variant, it might be in-stock or out-of-stock. But if Red/XXL variant doesn't exist but the product has XXL size in other colors, Red/XXL will be called Unavailable variant.
-   2. Tick the checkbox if you want to hide unavailable variants.
-6.  **Third party app integrations:** If you're using a third party app for the variant picker, select the app name from the "Third party app integrations" dropdown. If the app isn't listed there, you can contact our support theme.
+<figure><img src="../.gitbook/assets/image.png" alt="The theme selection field with 'Dawn' typed in the search box and a hint showing the live theme's name is Dawn."><figcaption>Search for your theme name. Your screen may look slightly different.</figcaption></figure>
 
+## Choose what happens when a variant sells out
 
-7. Click **"Save"** button to save the progress.
+Under **When a Variant Sells Out**, pick an action. The choices depend on your theme's variant picker.
 
+**Buttons or swatches** (options shown as clickable boxes or colour circles):
 
+<figure><img src="../.gitbook/assets/image (2).png" alt="Two examples of button-style variant pickers on product pages: rounded size buttons for Small, Medium, Large and XLarge, and square boxes for sizes XS to XL and widths Narrow and Wide."><figcaption>Example of button and swatch variant pickers.</figcaption></figure>
 
+* **Hide** - remove sold-out options from the picker.
+* **Unpublish** - take sold-out variants off your sales channels (see below).
+* **Strike-through** - cross the option out. Shoppers can still select it.
+* **Append soldout text** - add " - sold out" to the option. Works with dropdown pickers only, so the Setup page shows a warning if you pick it here.
+* **Strike-through + Disabled** - cross the option out and make it unselectable.
+* **None** - don't change sold-out variants.
+
+**Dropdowns** (options shown in a select menu):
+
+<figure><img src="../.gitbook/assets/image (1).png" alt="Two examples of dropdown variant pickers on product pages: a Size dropdown with small, medium and a greyed-out large, and a Brand dropdown listing phone brands."><figcaption>Example of dropdown variant pickers.</figcaption></figure>
+
+* **Hide** - remove sold-out options from the dropdown.
+* **Unpublish** - take sold-out variants off your sales channels.
+* **Disable** - grey the option out so it can't be selected.
+* **Append soldout text** - add " - sold out" to the option. It stays selectable.
+* **None** - don't change sold-out variants.
+
+Not sure which to choose? See [Choosing what happens to sold-out variants](../overview/choosing-a-sold-out-variant-action.md).
+
+### If you pick Unpublish
+
+**Unpublish** takes sold-out variants off your sales channels through Shopify, so they also leave search, filters and collections. Camouflage brings them back automatically when they are restocked.
+
+1. Camouflage needs one extra permission. You'll see **Permission needed to take variants off sale** - click **Grant permission** and approve it in Shopify. Only the store owner, or staff with the "Manage and install apps and channels" permission, can approve it.
+2. When you save, Publishing is turned on for you.
+
+A blue panel under your choice tells you what it does: **This changes your storefront only** (for storefront actions) or **This also takes them off your sales channels** (for Unpublish). It also shows whether Publishing is doing it right now, and warns you if Publishing is paused, no sales channels are selected, or your store is over its plan's product limit.
+
+## Choose what happens to unavailable variants
+
+An **unavailable** variant is a combination that doesn't exist in your Shopify admin. For example, your product has Red and Blue colours and sizes up to XXL, but you never created Red / XXL. A **sold-out** variant does exist but has no stock. See [Hide unavailable variants but not sold-out variants](../popular-use-cases/hide-unavailable-variants-but-not-sold-out-variants.md).
+
+Under **Action on Unavailable Variants**, tick **Hide Unavailable Variants** to hide those combinations. If you leave it unticked, unavailable variants follow the same action as sold-out variants.
+
+## Pick a third-party variant picker app (optional)
+
+If a separate app draws your variant picker, select it under **Third Party App Integration (Optional)**:
+
+* **No app: only default theme** (most stores)
+* **Swatch King: Combined Listings**
+* **Pagefly**
+* **Globo color swatch / Product options**
+* **Ymq Product Options**
+* **Variant Option Product Options**
+* **Variant Wizard**
+* **Vario**
+* **Camouflage Variant Picker**
+
+If your app isn't listed, open the in-app chat or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our support team will help.
+
+## Save your settings
+
+Click **Save** in Shopify's save bar at the top of the page. Then click **Next Step: Activate Camouflage** to continue.
+
+{% content-ref url="activate-camouflage.md" %}
+[activate-camouflage.md](activate-camouflage.md)
+{% endcontent-ref %}
+
+## Need help with Step 1?
+
+Open the in-app chat from your Camouflage dashboard, or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and our team will set it up for you.
