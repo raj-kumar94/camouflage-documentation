@@ -36,7 +36,7 @@
   <text x="630" y="158" font-size="13" font-weight="700" fill="#202223">Hidden on your storefront</text>
   <text x="630" y="178" font-size="12" fill="#6d7175">for every matching variant</text>
   <text x="630" y="194" font-size="12" fill="#6d7175">in every product.</text>
-  <rect x="630" y="208" width="164" height="26" rx="13" fill="#fff" stroke="#b9a6f5"/><text x="712" y="226" font-size="11.5" font-weight="700" fill="#5b3fc4" text-anchor="middle">Publishing applicable</text>
+  <rect x="630" y="208" width="178" height="26" rx="13" fill="#fff" stroke="#b9a6f5"/><text x="719" y="226" font-size="11.5" font-weight="700" fill="#5b3fc4" text-anchor="middle">Unpublishing applicable</text>
   <text x="630" y="250" font-size="12" fill="#6d7175">Also unpublished when</text>
   <text x="630" y="264" font-size="12" fill="#6d7175">Publishing is on. Quantity,</text>
   <text x="630" y="278" font-size="12" fill="#6d7175">country and customer-tag</text>

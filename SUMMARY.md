@@ -41,6 +41,7 @@
 * [🧰 The Publishing page: sync, cleanup, health report and undo](popular-use-cases/manage-publishing-sync-cleanup-and-undo.md)
 * [🌍 Hide variants from specific markets or B2B catalogs](popular-use-cases/hide-variants-from-markets-or-b2b-catalogs.md)
 * [🧩 Automate Camouflage with Shopify Flow](popular-use-cases/automate-camouflage-with-shopify-flow.md)
+* [🤖 Use Camouflage with Shopify Sidekick](popular-use-cases/use-camouflage-with-shopify-sidekick.md)
 
 ## Help
 

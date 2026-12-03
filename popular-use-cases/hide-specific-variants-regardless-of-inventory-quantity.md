@@ -51,6 +51,8 @@ You can also start from the product in Shopify admin: **More actions > Hide Vari
 2. Select the variants.
 3. Click **Always show**. The variants get an **Always show** badge.
 
+**Many products to keep visible?** You do not have to open each one. Tag those products in Shopify and add the tag under **Exclude these products from Camouflage** (**Setup > Advance Setup > Exceptions & Conditions**). Camouflage then hides nothing on the tagged products, so every variant stays visible, including sold-out ones. See [Exceptions & Conditions](../camouflage-setup-guide/advanced-setup-optional.md#exceptions-and-conditions).
+
 ## Also take hidden variants off your sales channels
 
 Hiding on the storefront removes a variant from the product page. If you also want it gone from search, collection filters and other sales channels, turn on [Publishing](remove-hidden-variants-from-search-and-collections.md).
@@ -77,6 +79,23 @@ If you know the exact dates in advance, use [Schedule hide](schedule-hide-varian
 3. Click **Undo actions** and choose **Undo always hide**.
 
 The same **Undo actions** menu also has **Undo always show**, **Undo scheduled hide**, **Undo hide from countries** and, when Publishing is on, **Undo hide from markets** and **Undo hide from B2B catalogs**.
+
+## Undo on many products at once (CSV)
+
+When the variants to undo are spread over dozens of products, you do not have to open each one. Export the list, mark the rows, upload it back:
+
+1. On **Select variants individually**, narrow the list first if you like: for example **Filter by hiding method > Scheduled hide**. The export follows the search and filters you have applied.
+2. Click **Export CSV**. The file has one row per variant and action (Always hide, Always show, Scheduled hide, Hide from countries), with an empty **Undo Action** column at the end.
+3. Open the file in Excel, Numbers or Google Sheets and type **revert** in the **Undo Action** column of every row you want undone. Leave the other rows empty. Save it as CSV.
+4. Back in Camouflage, click **Undo from CSV** and choose the file. Camouflage lists every product and variant it will undo. Untick anything you want to keep, then click **Undo**.
+5. Camouflage works through the products in the background and the panel lists each variant as it is undone. You can close the panel: a banner on the page shows the progress, and **View results** brings the list back. Rows that were already undone are skipped, so you can upload the same file again if something failed.
+
+Good to know:
+
+* This is the same as pressing **Undo actions** in the variant editor: the variant is no longer hidden by hand, scheduled, or hidden from countries. With Publishing on, Camouflage publishes it back to your sales channels unless another rule still hides it.
+* Market and B2B catalog hides are not in the file. Undo those from the variant editor.
+* IDs are written as Shopify IDs (for example gid://shopify/ProductVariant/42222654062663), so spreadsheet apps keep them as they are. Older exports had plain numbers, which spreadsheet apps can rewrite (for example as 4.5E+13). Camouflage then finds the variant by the product link and its SKU or title, so those files still work. Keep the ID, Product URL and SKU columns as they are.
+* The export covers up to 300 products at a time.
 
 ## Related
 

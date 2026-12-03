@@ -41,7 +41,7 @@ Customer tags are set on a **global rule**. There is no customer tag option in t
    * **Product option rule** - an option value, for example Pack size = Case of 24.
    * **Variant title rule** - exact variant titles, for example `Red / XL`.
    * **Variant SKU rule** - exact SKU codes.
-4. Under **Apply only when (optional)**, turn on **Customer tags**.
+4. Under **Apply only when (optional)**, turn on **Customer tags**. The editor shows **This rule will only hide variants on your storefront.** That is expected: customer tag rules can't unpublish, so the rule card shows **Unpublishing not applicable**.
 5. Type your tag (for example `VIP`) in the **SHOW ONLY FOR CUSTOMERS TAGGED** box and press Enter. Leave **HIDE FOR CUSTOMERS TAGGED** empty.
 6. Optional: turn on **Product types** or **Product tags** so the rule only applies to part of your catalogue.
 7. Read the **RULE PREVIEW** to confirm what will happen, then click **Save rule**.

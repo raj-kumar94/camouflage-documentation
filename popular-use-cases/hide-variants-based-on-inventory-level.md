@@ -54,7 +54,7 @@ Use a global rule when only part of your catalogue needs a threshold, or you wan
 4. Optional: under **Apply only when (optional)**, turn on **Product types** or **Product tags** to limit the rule, for example product tag `dropship`.
 5. Check the **RULE PREVIEW**, then click **Save rule**.
 
-The rule card shows **Publishing not applicable**, because quantity rules only hide on the storefront. See [Hide variants in bulk](hide-variants-in-bulk-regardless-of-inventory-quantity.md) for more on global rules.
+The rule card shows **Unpublishing not applicable**, because quantity rules only hide on the storefront. See [Hide variants in bulk](hide-variants-in-bulk-regardless-of-inventory-quantity.md) for more on global rules.
 
 ## Worked example: a 3-unit buffer on dropshipped products
 

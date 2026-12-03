@@ -56,10 +56,10 @@ That's it. The variants are unpublished from the chosen markets or catalogs with
 Perfect when the same variants exist on many products (every "10ml" size, every SKU ending in `-EU-X`).
 
 1. Open Camouflage from your Shopify admin and go to **Hide specific variants** > **Apply to variants across all products**.
-2. Click **+ Add rule** and choose **Market rule** (or **B2B catalog rule**).
+2. Click **+ Add rule** and choose **Market rule** (or **B2B catalog rule**). These rule types show **Unpublishing applicable**: they take the variant out of that market or catalog in Shopify, rather than hiding it with Camouflage on your storefront.
 3. Pick the markets or B2B catalogs to hide from.
 4. Optionally narrow **Match variants by** to an option (e.g. Size), variant title or SKU, and enter the **Values to hide**. With no matcher, every variant of the matching products is unpublished there - use the product type/tag conditions to narrow which products.
-5. Check the **Rule preview** sentence says what you expect, then click **Save rule**.
+5. Check the **RULE PREVIEW** sentence says what you expect, then click **Save rule**.
 
 The rule is applied across your catalog during the regular sync passes, and to new products as they qualify. Deleting the rule publishes the affected variants back.
 

@@ -34,7 +34,7 @@ Customer tags are set on a **global rule**. There is no customer tag option in t
 1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Hide specific variants**.
 2. Open the **Apply to variants across all products** tab and click **+ Add rule**.
 3. Choose what the rule matches: **Product option rule** (an option value), **Variant title rule** (exact variant titles) or **Variant SKU rule** (exact SKU codes).
-4. Under **Apply only when (optional)**, turn on **Customer tags**.
+4. Under **Apply only when (optional)**, turn on **Customer tags**. The editor shows **This rule will only hide variants on your storefront.** That is expected: customer tag rules can't unpublish, so the rule card shows **Unpublishing not applicable**.
 5. Type the tag (for example `B2B`) in the **HIDE FOR CUSTOMERS TAGGED** box and press Enter. Add more tags if needed; a customer with **any** of them won't see the variants. Leave **SHOW ONLY FOR CUSTOMERS TAGGED** empty.
 6. Optional: turn on **Product types** or **Product tags** to limit the rule to part of your catalogue.
 7. Read the **RULE PREVIEW**, then click **Save rule**.

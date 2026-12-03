@@ -17,12 +17,12 @@ Real-world scenarios:
 * **A product goes back to draft and returns.** Every time it becomes Active again, Camouflage re-checks it with no one remembering to press a button.
 
 {% hint style="info" %}
-**Plan and prerequisite:** Shopify Flow steps need the **Pro or Enterprise plan** and **Publishing** turned on in Camouflage.
+**Plan and prerequisite:** Shopify Flow steps need the **Pro or Enterprise plan**, a store within your plan's product limit, and **Publishing** turned on in Camouflage.
 {% endhint %}
 
 ## Before you start
 
-1. You are on the **Pro plan or above**. A step added on another plan shows a plan message when you save the workflow, and does nothing until you upgrade.
+1. You are on the **Pro plan or above**, and your store is within that plan's product limit (5,000 products on Pro, 20,000 on Enterprise). Otherwise a step shows a plan message when you save the workflow, naming the plan you need, and does nothing until you upgrade.
 2. Turn on **Publishing** in Camouflage (the steps sync variants on your sales channels, so Publishing needs to be on). See [Remove hidden variants from search & collections](remove-hidden-variants-from-search-and-collections.md).
 3. Install **Shopify Flow** from the Shopify App Store if your store does not have it yet. It is free.
 

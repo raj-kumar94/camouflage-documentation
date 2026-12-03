@@ -27,7 +27,7 @@ To open it: open Camouflage from your Shopify admin (**Apps > Camouflage**) and 
 | --- | --- |
 | **Overview** | See the status (On / Off / Paused / Needs permission), last sync, managed channels, how many variants are unpublished and why, taken-back variants and variant health. Run **Sync now**. |
 | **Settings** | Pause or resume, choose sales channels, choose what gets unpublished, turn on the daily health email, **Undo everything**, reset taken-back variants, and open Shopify Flow (Pro and above). |
-| **Operations** | Run a **Full cleanup**, a **Variant health report**, or look up **Why is this variant hidden?** |
+| **Operations** | Run a **Full cleanup**, a **Variant health report**, or look up **Why is this variant hidden?** If our team has turned it on for your store, **Custom variant logic** is here too. |
 | **Activity** | See every sync, cleanup, report and scheduled change: when it ran, what it did, how many changes, status and how long it took. |
 | **Publishing history** | See every single variant hidden or shown, with the reason. |
 | **Shopify events** | See who created, edited, published, unpublished or deleted a variant or product, in Shopify's own log. |
@@ -126,6 +126,22 @@ Your hide rules stay saved, but **Publishing stays paused** afterwards so the sa
 5. Click the clock icon on a row to open **Shopify events for this variant**.
 
 The **Shopify events** tab shows Shopify's own record of who created, edited, published, unpublished or deleted any variant or product, including changes made by you, your staff or other apps. Shopify keeps these events for 1 year. It is the quickest way to spot another app or a staff member republishing variants.
+
+## Custom variant logic (on request)
+
+Some stores need a rule the normal settings can't express, usually one that depends on the other variants of the same product. For example: "hide the single album while a bundle of the same album is in stock". Our team can write a small piece of custom logic for your store that runs after Camouflage's own rules and decides which variants stay published.
+
+This is not switched on by default. Open the in-app chat or email [raj@codecrux.dev](mailto:raj@codecrux.dev) and ask our team to enable it. Once it is on, a **Custom variant logic** card appears at the bottom of **Publishing > Operations**. Depending on what we set up, you can view it only, or view and edit it.
+
+The card's status tells you whether it is working: **Running**, **Off**, or **On, but not running** (Publishing is off or paused, so the logic isn't applied).
+
+If you can edit it, a change goes live only after it is tested on a real product:
+
+1. Under **Test on product**, search by product name or SKU, or paste a product ID or the product's admin link. Pick the product.
+2. Click **Validate + preview**. Camouflage runs your code on that product and lists every variant: where it is published right now, what Camouflage decided, what your code decides, and what the next sync would do with it. A variant you manage by hand shows **left alone**. Nothing changes yet.
+3. If it looks right, click **Save + enable**. Code that fails the test is not saved.
+
+Click **Turn off** to stop it at any time. Camouflage then goes back to its own rules on the next sync. **Show history** lists earlier versions so you can restore one.
 
 ## Common questions
 

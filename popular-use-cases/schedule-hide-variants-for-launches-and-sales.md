@@ -25,7 +25,7 @@ Real-world scenarios:
 ## Before you start
 
 1. Make sure the theme setup is done. Refer to [Step 1](../camouflage-setup-guide/basic-configuration.md).
-2. Check the time zone. The schedule dialog uses the **time zone of the computer (browser) of whoever sets the schedule**, and shows it at the top of the dialog. If a teammate in another country sets up the schedule, the times they enter are in their time zone, not your store's.
+2. Check the time zone. The schedule dialog uses the **time zone of the computer (browser) of whoever sets the schedule**, and shows it at the top of the dialog. If a teammate in another country sets up the schedule, the times they enter are in their time zone, not your store's. Every **Scheduled** badge shows the time zone it is displayed in (for example "3:30 PM PDT"), and when your browser's time zone differs from your store's, the variant editor shows a **Schedule times in: your time / store time** switch so you can read the schedule either way.
 
 ## Schedule-hide a variant
 
@@ -33,7 +33,7 @@ Real-world scenarios:
 2. Open the **Select variants individually** tab, search for the product and click **Manage variants**.
 3. Select the variants. **Find variants by option** (Smart select) helps pick, for example, every "Christmas Red" variant at once.
 4. Click **Schedule hide…**.
-5. Check the **Time Zone** shown in the dialog, then set the **From** and **To** date and time. Both are required and **From** must be before **To**.
+5. Check the **Time Zone** shown in the dialog, then set the **From** and **To** date and time. Both are required and **From** must be before **To**. If your browser's time zone differs from your store's, the dialog also shows the window converted to the store's time zone.
 6. Click **Schedule Hide**.
 
 The variants get a **Scheduled** badge. After the **To** time passes the badge changes to **Expired** and the variant is no longer hidden.
@@ -87,6 +87,8 @@ Because each variant has one window, you can automate one side of the sale: sche
 1. Open the product with **Manage variants**.
 2. Select the variants with a **Scheduled** badge.
 3. Click **Undo actions** and choose **Undo scheduled hide**.
+
+Scheduled hides on many products? Filter the list by **Scheduled hide**, export the CSV, mark the rows and upload it back with **Undo from CSV**. Steps in [Undo on many products at once](hide-specific-variants-regardless-of-inventory-quantity.md#undo-on-many-products-at-once-csv).
 
 ## Combining with other features
 

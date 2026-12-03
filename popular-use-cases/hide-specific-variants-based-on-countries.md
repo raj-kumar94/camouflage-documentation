@@ -53,6 +53,8 @@ If the same variants need hiding on many products, create one rule instead of ed
 3. Under **Apply only when (optional)**, turn on **Customer country location** and fill in:
    * **HIDE FROM THESE COUNTRIES** - countries where the variants are hidden. **European countries** selects the whole EU.
    * **BUT NOT FROM THESE COUNTRIES** - exceptions. Leave the first box empty and add countries here to hide the variants everywhere except these countries.
+
+   The editor shows **This rule will only hide variants on your storefront.** That is expected: a country rule can't unpublish, so its card shows **Unpublishing not applicable**. To remove the variants from a market instead, use a Market rule (see below).
 4. Check the **RULE PREVIEW** and click **Save rule**.
 
 See [Hide variants in bulk](hide-variants-in-bulk-regardless-of-inventory-quantity.md) for the full rule walkthrough.

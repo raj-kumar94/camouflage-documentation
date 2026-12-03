@@ -33,7 +33,9 @@ Real-world scenarios:
 1. Open Camouflage from your Shopify admin (**Apps > Camouflage**) and go to **Hide specific variants**.
 2. Open the **Apply to variants across all products** tab.
 3. In the **Global hide rules** card, click **+ Add rule** (or **+ Add your first rule** if you have none yet).
-4. In **Select rule type**, pick what the rule matches:
+4. In **Select rule type**, pick what the rule matches. Each type shows what it can do:
+   * **Hiding applicable** - shoppers can't see or buy the variant on your storefront, but it stays published. Product option, variant title, variant SKU and variant quantity rules.
+   * **Unpublishing applicable** - the variant is removed from your sales channels or markets. Needs Publishing turned on. Product option, variant title, variant SKU, market and B2B catalog rules.
 
    | Rule type | What it hides | Plan |
    | --- | --- | --- |
@@ -48,7 +50,11 @@ Real-world scenarios:
    * **Product tags** - only products with these tags, e.g. `seasonal-summer`.
    * **Customer country location** (Enterprise) - **HIDE FROM THESE COUNTRIES** and **BUT NOT FROM THESE COUNTRIES**. **European countries** selects the whole EU. See [Hide specific variants based on countries](hide-specific-variants-based-on-countries.md).
    * **Customer tags** (Enterprise) - **HIDE FOR CUSTOMERS TAGGED** or **SHOW ONLY FOR CUSTOMERS TAGGED**. See [Hide variants from B2B / wholesale customers](hide-variants-from-b2b-or-wholesale-customers.md) and [Show variants only to VIP / B2B customers](show-variants-only-to-vip-or-b2b-customers.md).
-6. Read the **RULE PREVIEW** at the bottom of the editor. It spells out in plain words what will be hidden and when.
+
+   {% hint style="warning" %}
+   **Customer country location** and **Customer tags** turn off unpublishing. They depend on who the shopper is, so the rule can only hide variants on your storefront. As soon as you tick one, the editor shows **This rule will only hide variants on your storefront.** To take variants off a market instead, use a **Market rule**. For company locations, use a **B2B catalog rule**. **Product types** and **Product tags** keep unpublishing available.
+   {% endhint %}
+6. Read the **RULE PREVIEW** at the bottom of the editor. It spells out in plain words what will be hidden and when, and whether the rule can also unpublish.
 7. Click **Save rule**.
 
 Storefront changes can take 2-5 minutes to appear because of Shopify caching.
@@ -61,7 +67,7 @@ If [Publishing](remove-hidden-variants-from-search-and-collections.md) is on, sa
 
 Each saved rule appears as a card showing what it hides and its **CONDITIONS**. Look out for:
 
-* **Publishing applicable / Publishing not applicable.** Tells you whether the rule can also take variants off your sales channels:
+* **Unpublishing applicable / Unpublishing not applicable.** Tells you whether the rule can also take variants off your sales channels:
   * Product option, variant title and variant SKU rules also unpublish when Publishing is on and **Variants matching your hide rules** is turned on.
   * Market and B2B catalog rules always unpublish from the chosen markets or catalogs.
   * Variant quantity rules, and rules with a country or customer tag condition, only hide on the storefront and never unpublish.
@@ -99,6 +105,7 @@ Hiding removes variants from the product page, but a saved link or cart URL coul
 
 * Global rules **cannot be scheduled**. For date-based hiding, use [Schedule hide](schedule-hide-variants-for-launches-and-sales.md) on individual variants.
 * A variant set to **Always show** in the per-variant editor is never hidden by a global rule.
+* To keep whole products out of a global rule in bulk, tag them in Shopify and add the tag under **Exclude these products from Camouflage** (**Setup > Advance Setup > Exceptions & Conditions**). Camouflage hides nothing on tagged products, so every variant stays visible, including sold-out ones. See [Exceptions & Conditions](../camouflage-setup-guide/advanced-setup-optional.md#exceptions-and-conditions).
 
 ## Make the hidden variants visible again
 
